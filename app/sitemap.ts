@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://dotxiv.vercel.app'
-  const slugs = ['celestial-mechanics', 'observational-astronomy', 'stellar-astronomy', 'galactic-astronomy', 'cosmology']
+  const slugs = ['positional-astronomy', 'observational-astronomy', 'photometry-instrumentation', 'celestial-mechanics', 'solar-system-astronomy', 'stellar-astronomy', 'galactic-astronomy', 'cosmology']
 
   return [
     { url: baseUrl, changeFrequency: 'weekly', priority: 1 },

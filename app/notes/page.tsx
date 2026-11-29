@@ -3,73 +3,115 @@ import { NotesLibrary } from '@/components/notes-library'
 import { SiteHeader } from '@/components/site-header'
 
 export const metadata: Metadata = {
-  title: 'Visual Astronomy Notes',
-  description: 'Clear, diagram-led Astronomy Olympiad notes with plain-language explanations, worked examples, and carefully labeled scientific figures.',
+  title: 'Astronomy Olympiad & IOAA Study Guide',
+  description: 'A clear, diagram-led Astronomy Olympiad curriculum covering positional astronomy, observation, photometry, celestial mechanics, the Solar System, stars, galaxies, and cosmology—with explicit preparation for theory, data analysis, and observation.',
   alternates: { canonical: '/notes' },
 }
 
 const syllabus = [
   {
-    title: 'Stellar Astronomy', slug: 'stellar-astronomy', number: '01',
-    description: 'How stars form, shine, evolve, interact, and end as white dwarfs, neutron stars, or black holes.',
-    coverage: 'Stellar astronomy asks what stars are made of, how they produce light, and how they change over time. We begin with the clues that reach us—brightness, colour, and spectra—then use them to reason about temperature, size, mass, and age. The chapter also follows stars from their formation to their final states.',
-    principles: 'Learn to read an H–R diagram and connect a star’s spectrum to its temperature and composition. Then build a simple picture of the interior: gravity pulls inward, pressure pushes outward, and energy travels from the core to the surface. We use blackbody radiation, stellar masses, and lifetime estimates as models, while noting where each approximation stops working.',
+    title: 'Positional Astronomy', slug: 'positional-astronomy', number: '01',
+    description: 'Map directions in the sky and predict what an observer can see.',
+    coverage: 'Celestial sphere, angular measure, equatorial and horizon coordinates, hour angle, sidereal time, rise and set, circumpolar stars, precession, and atmospheric refraction.',
+    principles: 'Start with a labeled observer-centred diagram. Track latitude, declination, local sidereal time, and coordinate conventions before calculating altitude, azimuth, transit, or visibility.',
     books: [
-      'Fundamental Astronomy, Karttunen et al.: Ch. 5 “Radiation Mechanisms”; Ch. 6 “Photometry and Magnitudes”; Ch. 8 “Stellar Spectra”; Ch. 9 “Binary Stars and Stellar Masses”; Ch. 10 “Stellar Structure”; Ch. 11 “Stellar Evolution”; Ch. 13 “Variable Stars”; Ch. 14 “Compact Stars”.',
-      'Carroll & Ostlie, An Introduction to Modern Astrophysics (Bobcat): Ch. 5 “The Interaction of Light and Matter”; Ch. 8 “The Stellar Atmosphere”; Ch. 9 “The Interiors of Stars”; Ch. 10 “Stellar Evolution”; Ch. 11 “The End States of Stars”; Ch. 12 “The Sun”; Ch. 13 “Binary Stars”; Ch. 14 “Variable Stars”.',
-      'Regional/Olympiad supplement: Jyotirbigyaner Jotokichu (জ্যোতির্বিজ্ঞানের যতকিছু), chapters on radiation, stellar properties, and introductory astrophysics; pair with relevant stellar-physics chapters in Soumen Saha, Shajib Musthavi, and Ishtiaque Hossain Chowdhury’s Olympiad materials where available.'
+      'Fundamental Astronomy, Karttunen et al.: use the sections on spherical astronomy, time, coordinate systems, and the Solar System.',
+      'Smart & Green, Textbook on Spherical Astronomy: a deeper reference for spherical coordinates, time systems, and positional calculations.',
+      'Practice with a planisphere or printed star chart as well as a planetarium simulator; learn to orient the map to the actual horizon.',
     ],
-    tools: 'UNL H–R Diagram Simulator for temperature, luminosity, and evolutionary tracks; Stellarium for colour, magnitude, and spectral-object identification; Gaia Sky for 3D stellar positions, distances, and nearby stellar populations.'
+    tools: 'Stellarium for coordinates, rise/set times, and sky orientation; a planisphere for manual practice; a basic scientific calculator for angle, time, and trigonometry conversions.',
+    skills: ['Theory', 'Observation', 'Data analysis'],
   },
   {
-    title: 'Cosmology', slug: 'cosmology', number: '02',
-    description: 'The origin, expansion, contents, geometry, history, and ultimate fate of the universe.',
-    coverage: 'Cosmology studies the universe on its largest scales: how it began in a hot, dense state, how it has expanded, and how galaxies and clusters formed. We focus on evidence astronomers can measure, including shifted light, the cosmic microwave background, and distances to faraway objects.',
-    principles: 'Start by comparing the emitted and observed wavelength of light. Then connect redshift to cosmic expansion, and learn why a redshift is not a distance on its own. We introduce the scale factor and different ways to define cosmic distance, keeping observations separate from the assumptions in a cosmological model.',
+    title: 'Practical & Observational Astronomy', slug: 'observational-astronomy', number: '02',
+    description: 'Turn a sky chart, instrument, or image into a careful observation.',
+    coverage: 'Naked-eye sky recognition, star charts, telescope types and mounts, pointing, angular measurement, parallax, observing plans, detector basics, image calibration, noise, and uncertainty.',
+    principles: 'An observation is a measurement with a location, time, instrument, method, and uncertainty. Practice reading a chart and explaining how each instrument or observing condition changes the result.',
     books: [
-      'Fundamental Astronomy, Karttunen et al.: Ch. 18 “Galaxies”; Ch. 19 “Cosmology” (use the edition’s chapter numbering if your copy places these as Ch. 17–18).',
-      'Carroll & Ostlie, An Introduction to Modern Astrophysics (Bobcat): Ch. 27 “Cosmology”; Ch. 28 “The Early Universe”; Ch. 29 “The Formation of Structure in the Universe”; Ch. 30 “The Universe in the Twenty-First Century” (verify numbering against your edition).',
-      'Foundations: Jyotirbigyaner Jotokichu, chapters on the celestial sphere, galaxies, the expanding universe, and introductory astrophysics. Use regional Olympiad texts by Soumen Saha or Shajib Musthavi for redshift, Hubble law, and problem drills.'
+      'Fundamental Astronomy, Karttunen et al.: use the sections on observations, instruments, spherical astronomy, and photometry.',
+      'Star Maps 101 / Star Charts 101 by Fahim Rajit Hossain Shwadhin: practice the chapters on coordinate systems, constellation identification, and sky navigation.',
+      'Keep a real observing log: date and time, location, sky conditions, instrument, target, method, and estimated uncertainty.',
     ],
-    tools: 'Universe Sandbox for expansion, gravity, and large-scale structure intuition; Mitaka for guided views from Earth to the observable universe; Gaia Sky for mapping the Milky Way as the local context for cosmological observations.'
+    tools: 'Stellarium or a planisphere for sky maps; binoculars or a supervised telescope for field practice; Aladin Sky Atlas for comparing survey images and catalogues.',
+    skills: ['Observation', 'Data analysis', 'Theory'],
   },
   {
-    title: 'Celestial Mechanics', slug: 'celestial-mechanics', number: '03',
-    description: 'The mathematics and physics of orbits, trajectories, perturbations, tides, and dynamical systems.',
-    coverage: 'Celestial mechanics explains how gravity shapes the paths of planets, moons, stars, and spacecraft. We begin with a simple two-body orbit, then look at what changes when both objects matter, when a spacecraft transfers between orbits, or when other bodies gently disturb the path.',
-    principles: 'Learn the geometry of an ellipse before using the equations for speed and orbital period. Energy helps classify a path as bound or escaping; angular momentum explains why an object speeds up near the central body. We show the assumptions behind the two-body model and use units and limiting cases to check our answers.',
+    title: 'Photometry & Instrumentation', slug: 'photometry-instrumentation', number: '03',
+    description: 'Measure brightness and understand the instrument behind the number.',
+    coverage: 'Flux and luminosity, apparent and absolute magnitude, colour indices, filters, blackbody spectra, telescope aperture, angular resolution, detectors, photon statistics, calibration, and signal-to-noise.',
+    principles: 'Keep source physics separate from instrument response. State the bandpass, compare like with like, use logarithms carefully, and carry units and uncertainties through each calculation.',
     books: [
-      'Fundamental Astronomy, Karttunen et al.: Ch. 3 “Celestial Mechanics” and the Solar System chapter for applications to planets, satellites, and small bodies.',
-      'Carroll & Ostlie, An Introduction to Modern Astrophysics (Bobcat): Ch. 2 “Newtonian Mechanics”; Ch. 3 “Special Relativity”; Ch. 16 “The Solar System”; Ch. 17 “Planetary Atmospheres”; Ch. 18 “The Formation of the Solar System” (edition numbering may vary).',
-      'General foundations: Jyotirbigyaner Jotokichu, chapters introducing the celestial sphere, apparent motion, gravity, and the Solar System. Use regional Olympiad problem books by Soumen Saha, Shajib Musthavi, or Ishtiaque Hossain Chowdhury for Kepler-law and orbit calculations.'
-      
+      'Fundamental Astronomy, Karttunen et al.: sections on radiation, photometry, magnitudes, detectors, and telescopes.',
+      'Henden & Kaitchuck, Astronomical Photometry: a focused reference on measurement systems and stellar photometry.',
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: use the sections on radiation, matter, and astronomical observing tools.',
     ],
-    tools: 'Universe Sandbox for N-body gravity, collisions, and orbital perturbations; NASA Eyes for Solar System trajectories and spacecraft missions; Stellarium for apparent planetary motion, retrograde motion, and conjunctions.'
+    tools: 'A scientific calculator for logarithms and ratios; published light curves and spectra for graph practice; telescope specifications to compare light gathering and ideal resolution.',
+    skills: ['Theory', 'Data analysis', 'Observation'],
   },
   {
-    title: 'Galactic Astronomy', slug: 'galactic-astronomy', number: '04',
-    description: 'The Milky Way and galaxies as evolving systems of stars, gas, dust, dark matter, and black holes.',
-    coverage: 'Galactic astronomy treats a galaxy as a living system of stars, gas, dust, and dark matter. We use the Milky Way as a nearby example, then ask how galaxies are built, how their contents move, and how gas is turned into stars and recycled.',
-    principles: 'First learn what different wavelengths reveal. Then read a rotation curve: the speed of orbiting gas gives us a way to estimate the gravity—and therefore the mass—inside its path. Gravitational lensing offers another mass probe by measuring how foreground matter bends background light. Both methods have assumptions and uncertainties.',
+    title: 'Celestial Mechanics', slug: 'celestial-mechanics', number: '04',
+    description: 'Explain orbital shape, speed, energy, and motion under gravity.',
+    coverage: 'Kepler’s laws, conic sections, orbital elements, two-body motion, barycentres, bound and unbound orbits, perturbations, tides, and introductory transfer orbits.',
+    principles: 'Draw the orbit and identify the focus before substituting values. Choose a conserved quantity, state whether the two-body approximation applies, and check units and limiting cases.',
     books: [
-      'Fundamental Astronomy, Karttunen et al.: Ch. 15 “The Interstellar Medium”; Ch. 16 “Star Clusters and Associations”; Ch. 17 “The Milky Way”; Ch. 18 “Galaxies”.',
-      'Carroll & Ostlie, An Introduction to Modern Astrophysics (Bobcat): Ch. 24 “The Milky Way Galaxy”; Ch. 25 “Normal Galaxies”; Ch. 26 “Active Galaxies”; Ch. 29 “The Formation of Structure in the Universe”.',
-      'Foundations and regional preparation: Jyotirbigyaner Jotokichu chapters on the Milky Way, galaxies, and nebulae; supplement with relevant galaxy and deep-sky chapters in Soumen Saha or Shajib Musthavi’s astronomy/Olympiad texts.'
+      'Fundamental Astronomy, Karttunen et al.: sections on celestial mechanics and the Solar System.',
+      'Bate, Mueller & White, Fundamentals of Astrodynamics: a worked mathematical treatment of orbits and transfers.',
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: mechanics and Solar System dynamics sections for physical context.',
     ],
-    tools: 'Gaia Sky for Milky Way structure and stellar motions; Aladin Sky Atlas for catalogue overlays, surveys, and multi-wavelength galaxy inspection; WorldWide Telescope for guided galaxy, cluster, and nebula exploration.'
+    tools: 'A scientific calculator for powers, roots, and unit conversion; orbital diagrams; Universe Sandbox or NASA Eyes for visualizing how changing one orbital element changes a trajectory.',
+    skills: ['Theory', 'Data analysis'],
   },
   {
-    title: 'Observational Astronomy', slug: 'observational-astronomy', number: '05',
-    description: 'Turning photons into measurements: sky navigation, instruments, coordinates, photometry, spectroscopy, and uncertainty.',
-    coverage: 'Observational astronomy follows the whole path from finding an object in the sky to interpreting the light a detector records. We cover sky coordinates, telescopes, parallax, spectra, image calibration, and noise—the practical steps that turn photons into evidence about the universe.',
-    principles: 'Learn to translate between the catalogue address of a star and its position above your local horizon. Then see how a telescope gathers and focuses light, how spectra reveal motion and composition, and why images need calibration. We keep track of uncertainty so a measurement is not mistaken for an exact answer.',
+    title: 'Solar System Astronomy', slug: 'solar-system-astronomy', number: '05',
+    description: 'Connect seasons, phases, eclipses, and planetary motion to geometry.',
+    coverage: 'Solar System scale, planetary orbits, seasons, lunar phases, eclipses, nodes, synodic periods, apparent retrograde motion, asteroids, comets, and meteor showers.',
+    principles: 'Draw the Sun–Earth–Moon or Earth–planet geometry from the observer’s point of view. Separate a body’s sidereal orbit from the repeating alignment seen from Earth.',
     books: [
-      'Fundamental Astronomy, Karttunen et al.: Ch. 1 “Introduction”; Ch. 2 “Spherical Astronomy”; Ch. 4 “Observations and Instruments”; Ch. 6 “Photometry and Magnitudes”; Ch. 7 “The Solar System” for observational applications.',
-      'Carroll & Ostlie, An Introduction to Modern Astrophysics (Bobcat): Ch. 1 “Introduction”; Ch. 2 “Newtonian Mechanics”; Ch. 3 “Special Relativity”; Ch. 4 “Radiation and Matter”; Ch. 5 “The Tools of Astronomy”; Ch. 6 “The Sun as a Star” (confirm titles in your edition).',
-      'Star Maps 101 / Star Charts 101 by Fahim Rajit Hossain Shwadhin: assign the chapters on spherical coordinates, naked-eye constellation identification, star maps, and sky navigation. Jyotirbigyaner Jotokichu chapters on the celestial sphere and foundations provide the Bengali-language bridge. Add regional observing/problem guides by Soumen Saha, Shajib Musthavi, or Ishtiaque Hossain Chowdhury.',
-      'Ganitik Jotirbiggyan, Abu Saleh Mohammad Nuruzzaman: Geometry of the Celestial Sphere and Celestial Coordinates.'
+      'Fundamental Astronomy, Karttunen et al.: sections on the Solar System, the Sun, planets, and small bodies.',
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: use the Solar System chapters for comparative planetary and orbital context.',
+      'NASA Solar System Exploration: use mission and object pages to connect textbook models with observed worlds and spacecraft data.',
     ],
-    tools: 'Stellarium for coordinates, constellation identification, rise/set times, and sky planning; SkySafari for mobile observing lists, telescope control, and time simulation; Aladin Sky Atlas for survey images, catalogues, and multi-band observation.'
+    tools: 'Stellarium for planetary visibility and phases; NASA Eyes or a planetarium simulator for orbital viewpoints; a desk lamp and small spheres for a physical Moon-phase model.',
+    skills: ['Theory', 'Observation', 'Data analysis'],
+  },
+  {
+    title: 'Stellar Astronomy', slug: 'stellar-astronomy', number: '06',
+    description: 'Infer stellar temperature, size, mass, structure, and evolution from light.',
+    coverage: 'Blackbody radiation, spectra and classification, luminosity, radius, the H–R diagram, stellar structure, hydrostatic balance, binaries, variable stars, stellar evolution, and compact remnants.',
+    principles: 'Combine evidence rather than memorize labels: spectrum constrains temperature and composition, distance and flux constrain luminosity, and luminosity plus temperature constrain radius. Mass is the primary driver of stellar evolution.',
+    books: [
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: use the sections on radiation, stellar atmospheres, interiors, evolution, binaries, and compact remnants.',
+      'Fundamental Astronomy, Karttunen et al.: sections on stellar spectra, masses, structure, evolution, and compact stars.',
+      'Use an H–R diagram exercise set to practise reading axes, placing stars, and explaining evolutionary paths.',
+    ],
+    tools: 'UNL H–R Diagram Simulator for stellar tracks; Gaia Sky for distances and stellar populations; public spectra and light curves for classification and data interpretation.',
+    skills: ['Theory', 'Data analysis'],
+  },
+  {
+    title: 'Galactic Astronomy', slug: 'galactic-astronomy', number: '07',
+    description: 'Study the Milky Way and galaxies as systems of stars, gas, dust, and dark matter.',
+    coverage: 'Interstellar medium, star clusters, Milky Way structure, stellar populations, galaxy types, rotation curves, dark matter evidence, active galaxies, and gravitational lensing.',
+    principles: 'Ask what each wavelength traces, then connect measured motion or deflection of light to the gravitational mass that is not always visible. Separate direct observation from model-dependent inference.',
+    books: [
+      'Fundamental Astronomy, Karttunen et al.: sections on the interstellar medium, the Milky Way, and galaxies.',
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: sections on the Milky Way, normal galaxies, active galaxies, and structure formation.',
+      'Use galaxy images, rotation-curve plots, and lensing diagrams as data sources; practise describing evidence and uncertainty.',
+    ],
+    tools: 'Gaia Sky for Milky Way structure; Aladin Sky Atlas for survey images and catalogues; WorldWide Telescope for guided galaxy and cluster exploration.',
+    skills: ['Theory', 'Data analysis'],
+  },
+  {
+    title: 'Cosmology', slug: 'cosmology', number: '08',
+    description: 'Use observations to reason about expansion, cosmic history, and structure.',
+    coverage: 'Redshift, Hubble expansion, distance measures, cosmic microwave background, universe geometry, matter and energy contents, expansion history, and large-scale structure.',
+    principles: 'Distinguish redshift from distance, observable evidence from cosmological assumptions, and a model’s prediction from a direct measurement. Track units and assumptions when using an expansion relation.',
+    books: [
+      'Fundamental Astronomy, Karttunen et al.: the sections on galaxies and cosmology.',
+      'Carroll & Ostlie, An Introduction to Modern Astrophysics: the chapters on cosmology, the early universe, and structure formation.',
+      'Use published expansion and supernova plots to practise reading axes, uncertainties, and the limits of an inference.',
+    ],
+    tools: 'Universe Sandbox and Mitaka for conceptual expansion and structure; published Hubble diagrams and cosmic microwave background plots for data-analysis practice.',
+    skills: ['Theory', 'Data analysis'],
   },
 ]
 

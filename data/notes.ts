@@ -19,20 +19,19 @@ export type NoteCollection = {
 }
 
 export const noteSections = [
+  { title: 'Positional Astronomy', slug: 'positional-astronomy' },
+  { title: 'Practical & Observational Astronomy', slug: 'observational-astronomy' },
+  { title: 'Photometry & Instrumentation', slug: 'photometry-instrumentation' },
   { title: 'Celestial Mechanics', slug: 'celestial-mechanics' },
-  { title: 'Observational Astronomy', slug: 'observational-astronomy' },
+  { title: 'Solar System Astronomy', slug: 'solar-system-astronomy' },
   { title: 'Stellar Astronomy', slug: 'stellar-astronomy' },
   { title: 'Galactic Astronomy', slug: 'galactic-astronomy' },
   { title: 'Cosmology', slug: 'cosmology' },
 ]
 
 export const noteCollections: Record<string, NoteCollection> = {
-  'celestial-mechanics': {
-    title: 'Celestial mechanics',
-    resources: [],
-  },
-  cosmology: {
-    title: 'Cosmology notes',
+  'positional-astronomy': {
+    title: 'Positional astronomy',
     resources: [],
   },
   'observational-astronomy': {
@@ -72,6 +71,18 @@ export const noteCollections: Record<string, NoteCollection> = {
       },
     ],
   },
+  'photometry-instrumentation': {
+    title: 'Photometry and instrumentation',
+    resources: [],
+  },
+  'celestial-mechanics': {
+    title: 'Celestial mechanics',
+    resources: [],
+  },
+  'solar-system-astronomy': {
+    title: 'Solar System astronomy',
+    resources: [],
+  },
   'stellar-astronomy': {
     title: 'Stellar astronomy',
     resources: [
@@ -95,6 +106,10 @@ export const noteCollections: Record<string, NoteCollection> = {
   },
   'galactic-astronomy': {
     title: 'Galactic astronomy',
+    resources: [],
+  },
+  cosmology: {
+    title: 'Cosmology notes',
     resources: [],
   },
 }
