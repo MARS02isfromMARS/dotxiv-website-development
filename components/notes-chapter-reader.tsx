@@ -6,7 +6,7 @@ import { ScientificDiagram } from '@/components/notes-diagram'
 import { CompareVisual, CommonMistake, ConceptBreakdown, EquationExplainer, QuickInsight } from '@/components/notes-learning'
 import { CoordinateVisualizer, OrbitVisualizer, SpectrumVisualizer } from '@/components/notes-visualizers'
 
-const chapterTrail = ['stellar-astronomy', 'cosmology', 'celestial-mechanics', 'galactic-astronomy', 'observational-astronomy']
+const chapterTrail = ['positional-astronomy', 'observational-astronomy', 'photometry-instrumentation', 'celestial-mechanics', 'solar-system-astronomy', 'stellar-astronomy', 'galactic-astronomy', 'cosmology']
 
 function InteractiveLab({ chapter }: { chapter: NoteChapter }) {
   if (!chapter.interactive) return null

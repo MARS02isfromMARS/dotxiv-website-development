@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, BookOpen, ChevronDown, Layers3, Telescope } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, ChartNoAxesColumn, ChevronDown, Layers3, Telescope } from 'lucide-react'
 import { noteChapters } from '@/data/note-chapters'
 import { ScientificDiagram } from '@/components/notes-diagram'
 
@@ -12,28 +12,76 @@ type SyllabusArea = {
   principles: string
   books: string[]
   tools: string
+  skills: string[]
 }
 
+const preparationPillars = [
+  {
+    number: '01',
+    title: 'Theory',
+    icon: BookOpen,
+    description: 'Build a physical model, draw a labeled diagram, choose the governing relationship, and show a clear chain of reasoning.',
+    practice: 'Prepare algebra, geometry, trigonometry, logarithms, vectors, scientific notation, units, and the mechanics and optics used in high-school physics.',
+  },
+  {
+    number: '02',
+    title: 'Data analysis',
+    icon: ChartNoAxesColumn,
+    description: 'Read tables and graphs, transform variables, estimate gradients, compare measurements, and communicate uncertainty.',
+    practice: 'Practise significant figures, error bars, averages and scatter, proportionality, plotting, simple line fits, and dimensional checks.',
+  },
+  {
+    number: '03',
+    title: 'Observation',
+    icon: Telescope,
+    description: 'Orient a sky chart, recognize coordinate systems, estimate angles, identify objects, and plan a repeatable observation.',
+    practice: 'Use a planisphere or sky map and learn basic telescope handling. Try sky-simulation or planetarium-style orientation when it appears in the host year’s format.',
+  },
+]
+
 export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
+  const interactiveCount = syllabus.filter((area) => noteChapters[area.slug]?.interactive).length
+
   return (
     <main className="notes-page notes-library page-pad">
       <Link href="/" className="back-link"><ArrowLeft size={14} aria-hidden="true" /> DotXiv home</Link>
       <header className="notes-library__hero">
         <div className="notes-library__intro">
-          <p className="eyebrow"><span className="eyebrow-dot" /> The DotXiv field guide</p>
-          <h1>Learn the sky.<br /><em>See the physics.</em></h1>
-          <p>Five visual chapters for Astronomy Olympiad preparation. Each one starts with a clear picture, explains the idea in plain language, and then connects it to equations and real observations.</p>
-          <div className="notes-library__stats"><span><strong>05</strong> subject chapters</span><span><strong>03</strong> interactive labs</span><span><strong>∞</strong> ways to connect the ideas</span></div>
+          <p className="eyebrow"><span className="eyebrow-dot" /> The DotXiv Olympiad field guide</p>
+          <h1>Learn the sky.<br /><em>Train for the problems.</em></h1>
+          <p>Eight connected study paths for Astronomy Olympiads and IOAA preparation. Build the science, then practise the three core task modes: theory, data analysis, and observation. Always compare your preparation with the current host year’s official syllabus and rules.</p>
+          <div className="notes-library__stats"><span><strong>{String(syllabus.length).padStart(2, '0')}</strong> subject chapters</span><span><strong>{String(interactiveCount).padStart(2, '0')}</strong> interactive labs</span><span><strong>03</strong> preparation strands</span></div>
         </div>
         <div className="notes-library__plate">
           <ScientificDiagram kind="orbit" title="One orbit, several conserved quantities" caption="The same ellipse can be read through shape, speed, energy, and angular momentum." index="FIELD PLATE 01" size="hero" />
         </div>
       </header>
 
+      <section className="notes-library__prep" aria-labelledby="ioaa-prep-title">
+        <div className="notes-library__section-heading">
+          <div><span className="chapter-kicker">How Olympiad exams test astronomy</span><h2 id="ioaa-prep-title">Prepare across three strands</h2></div>
+          <p>Knowing a topic is only part of preparation: practise explaining it, working with evidence, and applying it to the sky.</p>
+        </div>
+        <div className="notes-library__prep-grid">
+          {preparationPillars.map((pillar) => {
+            const Icon = pillar.icon
+            return (
+              <article className="notes-prep-card" key={pillar.number}>
+                <div className="notes-prep-card__top"><span>{pillar.number} / IOAA skill</span><Icon size={17} aria-hidden="true" /></div>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.description}</p>
+                <div className="notes-prep-card__practice"><strong>What to practise</strong><p>{pillar.practice}</p></div>
+              </article>
+            )
+          })}
+        </div>
+        <div className="notes-library__study-rule"><strong>A useful study test</strong><p>For every topic, practise three things: explain a diagram, solve a quantitative problem with units, and interpret a graph, table, or observation. State assumptions and uncertainty rather than hiding them.</p></div>
+      </section>
+
       <section className="notes-library__curriculum" aria-labelledby="notes-curriculum-title">
         <div className="notes-library__section-heading">
-          <div><span className="chapter-kicker">A connected curriculum</span><h2 id="notes-curriculum-title">Choose a chapter</h2></div>
-          <p>Read the figure first, follow the explanation, then see how the idea appears in the real sky. Each chapter ends with a short summary; original DotXiv reading lists and handouts remain available too.</p>
+          <div><span className="chapter-kicker">Eight connected topic paths</span><h2 id="notes-curriculum-title">Choose a chapter</h2></div>
+          <p>Follow the sequence from sky geometry and observing skills through mechanics and the Solar System to stars, galaxies, and cosmology. Each path includes an Olympiad-focused explanation, equations, a worked example, and reading suggestions.</p>
         </div>
         <div className="notes-library__grid">
           {syllabus.map((area) => {
@@ -44,14 +92,17 @@ export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
                 <h3><Link href={`/notes/${area.slug}`}>{area.title}<ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
                 <p className="notes-path-card__lede">{chapter?.subtitle ?? area.description}</p>
                 <p className="notes-path-card__description">{area.description}</p>
-                <div className="notes-path-card__layers"><span>Foundation</span><span>Visual models</span><span>Olympiad insight</span></div>
+                <div className="notes-path-card__skills" aria-label={`${area.title} practice strands`}>
+                  {area.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
                 <Link href={`/notes/${area.slug}`} className="notes-path-card__open">Open chapter <span>{chapter?.sections.length ?? 0} visual studies</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
                 <details className="notes-path-card__details">
-                  <summary><BookOpen size={14} aria-hidden="true" /> Full syllabus, books & tools <ChevronDown size={14} aria-hidden="true" /></summary>
+                  <summary><BookOpen size={14} aria-hidden="true" /> Syllabus, books & tools <ChevronDown size={14} aria-hidden="true" /></summary>
                   <div className="notes-path-card__detail-body">
-                    <section><h4>Scope</h4><p>{area.coverage}</p><p>{area.principles}</p></section>
-                    <section><h4>Textbooks & specific chapters</h4><ul>{area.books.map((book) => <li key={book}>{book}</li>)}</ul></section>
-                    <section><h4>Interactive visualisation</h4><p>{area.tools}</p></section>
+                    <section><h4>Topic coverage</h4><p>{area.coverage}</p><p>{area.principles}</p></section>
+                    {chapter && <section><h4>Chapter roadmap</h4><ol className="notes-path-card__roadmap">{chapter.sections.map((section) => <li key={section.id}>{section.title}</li>)}</ol></section>}
+                    <section><h4>Suggested reading</h4><ul>{area.books.map((book) => <li key={book}>{book}</li>)}</ul></section>
+                    <section><h4>Tools & practice</h4><p>{area.tools}</p></section>
                   </div>
                 </details>
               </article>
@@ -61,9 +112,9 @@ export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
       </section>
 
       <section className="notes-library__method" aria-label="How to use the field guide">
-        <div><Telescope size={18} aria-hidden="true" /><span>Observe</span><p>Start with the diagram and name the physical quantities.</p></div>
-        <div><BookOpen size={18} aria-hidden="true" /><span>Explain</span><p>Connect the picture to a relationship, its units, and its assumptions.</p></div>
-        <div><Layers3 size={18} aria-hidden="true" /><span>Apply</span><p>Test the model with a real system and a short Olympiad-style question.</p></div>
+        <div><Telescope size={18} aria-hidden="true" /><span>Observe</span><p>Orient the sky, read the chart, and record what was actually measured.</p></div>
+        <div><BookOpen size={18} aria-hidden="true" /><span>Explain</span><p>Draw the model, connect it to physics, and name assumptions and units.</p></div>
+        <div><Layers3 size={18} aria-hidden="true" /><span>Apply</span><p>Solve a problem, interpret the evidence, and check the uncertainty.</p></div>
       </section>
     </main>
   )

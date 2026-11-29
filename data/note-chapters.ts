@@ -44,9 +44,401 @@ export type NoteChapter = {
 }
 
 export const noteChapters: Record<string, NoteChapter> = {
+  'positional-astronomy': {
+    slug: 'positional-astronomy',
+    number: '01',
+    title: 'Positional Astronomy',
+    subtitle: 'Turn the moving sky into a map you can use.',
+    description: 'Build the sky geometry behind Olympiad questions: celestial-sphere models, equatorial and horizon coordinates, local sidereal time, rising and setting, and the corrections that make real observations differ from ideal diagrams.',
+    readingTime: '32 minute chapter',
+    references: [
+      { author: 'H. Karttunen et al.', title: 'Fundamental Astronomy', edition: '6th edition, 2017' },
+      { author: 'W. M. Smart & R. M. Green', title: 'Textbook on Spherical Astronomy', edition: '6th edition, 1977' },
+    ],
+    heroFigure: { kind: 'celestial-sphere', title: 'One direction, two useful coordinate frames', caption: 'Equatorial coordinates travel with the celestial reference frame; altitude and azimuth describe the sky from one place at one time.' },
+    objectives: [
+      'Translate between right ascension, declination, hour angle, altitude, and azimuth with a stated convention.',
+      'Use local sidereal time to predict a target’s hour angle and meridian transit.',
+      'Solve rise, set, culmination, and circumpolar questions from latitude and declination.',
+      'Recognize where precession, atmospheric refraction, and finite precision affect an observation.',
+    ],
+    layers: [
+      { name: 'Foundation', description: 'Draw the observer, horizon, poles, equator, and target before using a formula.' },
+      { name: 'Application', description: 'Connect coordinates to local time, visibility, and observing direction.' },
+      { name: 'Olympiad practice', description: 'Check signs, units, hemisphere, and whether a target rises at all.' },
+    ],
+    steps: [
+      { title: 'Choose the observer and reference plane', body: 'Start with Earth’s centre or the observer as the origin, then name the reference plane. Equatorial coordinates use the celestial equator; horizontal coordinates use the observer’s horizon. A coordinate pair is meaningful only with its frame and convention.' },
+      { title: 'Separate position from time', body: 'Right ascension and declination locate a direction on the celestial sphere. Hour angle tells how far that direction is from the local meridian, so it changes as Earth rotates. Local sidereal time links the two: H = LST − α.' },
+      { title: 'Draw the local sky', body: 'Altitude is measured above the horizon. Azimuth is an angle around it, but its zero direction and positive direction vary by convention. In this guide azimuth is measured clockwise from north.' },
+      { title: 'Test visibility before calculating detail', body: 'A star can be always above the horizon, rise and set, or never rise for an observer. Use latitude and declination to check the case first; real horizon refraction is a small correction, not a replacement for the geometric model.' },
+    ],
+    sections: [
+      {
+        id: 'sphere-and-horizon', label: '01 / The sky model', title: 'The celestial sphere is a map, not a shell',
+        paragraphs: [
+          'The celestial sphere is an imagined sphere centered on the observer or Earth. It lets us describe directions without first knowing how far away stars are. The celestial equator is Earth’s equator projected outward; the north and south celestial poles extend Earth’s rotation axis into the sky.',
+          'At a particular observing site, the horizon, zenith, and meridian define a local frame. The north celestial pole’s altitude equals the observer’s latitude in the ideal geometric model. This gives a quick orientation check before using a star chart or a telescope.',
+        ],
+        figure: { kind: 'celestial-sphere', title: 'Build the sky from the observer outward', caption: 'The celestial equator and poles belong to the equatorial frame; the horizon and zenith belong to the observer’s local frame.' },
+        takeaway: 'A celestial coordinate describes a direction. It does not encode the object’s distance or guarantee that it is above your horizon.',
+      },
+      {
+        id: 'equatorial-frame', label: '02 / Coordinate systems', title: 'Right ascension is not hour angle',
+        paragraphs: [
+          'Right ascension α is measured eastward along the celestial equator from the vernal equinox; declination δ is measured north or south of that equator. Catalogues often express right ascension in hours, minutes, and seconds because 24 hours cover a full 360° turn.',
+          'Hour angle H is measured westward from the local meridian. It answers a different question from right ascension: how far has the target moved past (or how long until it reaches) the observer’s meridian? Keep a single convention throughout a calculation and convert hours to degrees only when needed: 1 hour of angle equals 15°.',
+        ],
+        figure: { kind: 'horizon-sky', title: 'The horizon frame is local to the observer', caption: 'Altitude is measured up from the horizon. Azimuth convention must be stated; here it increases clockwise from north.' },
+        takeaway: 'Use α and δ for a catalogue position; use H, altitude, and azimuth for the target’s current observing geometry.',
+      },
+      {
+        id: 'sidereal-time', label: '03 / Time and rotation', title: 'Sidereal time turns a clock into a sky direction',
+        paragraphs: [
+          'Local sidereal time is the right ascension currently crossing the local meridian. Subtract a target’s right ascension from LST to get its hour angle, with both quantities expressed in the same angular units. At transit H = 0, so LST = α.',
+          'A sidereal day is about 23 h 56 min of mean solar time. Earth rotates while also moving along its orbit, so it must turn slightly farther for the Sun to return to the meridian than for a distant star to do so. As a result, stars cross the meridian about four minutes earlier on successive solar-clock days.',
+        ],
+        figure: { kind: 'solar-sidereal', title: 'A solar day and a sidereal day are not identical', caption: 'Earth advances along its orbit between successive star transits, so the next solar noon requires a little extra rotation.' },
+        takeaway: 'For a meridian-transit problem, compare right ascension with local sidereal time—not civil clock time directly.',
+      },
+      {
+        id: 'rise-set-visibility', label: '04 / Visibility', title: 'Latitude and declination decide what can rise',
+        paragraphs: [
+          'The altitude relation connects the observer’s latitude φ, target declination δ, and hour angle H. On the meridian, H = 0 and the target reaches culmination. Its maximum altitude is 90° − |φ − δ| when it crosses the meridian on the visible side of the sky.',
+          'For ideal point sources and a level horizon, the rise/set hour angle follows from setting altitude to zero. The result also reveals circumpolar and never-rising stars: if the required cosine falls outside [−1, 1], there is no ordinary horizon crossing. Mountains, buildings, twilight, and atmospheric refraction change practical observing windows.',
+        ],
+        figure: { kind: 'horizon-sky', title: 'A star’s path is tilted by the observer’s latitude', caption: 'The drawn horizon is ideal and level. Actual rise and set times depend on refraction, terrain, and the object’s apparent size.' },
+        takeaway: 'Before solving for rise or set, check whether the target is circumpolar, rises and sets, or stays below the horizon.',
+      },
+      {
+        id: 'coordinate-corrections', label: '05 / Real observing', title: 'Coordinates and the apparent sky need context',
+        paragraphs: [
+          'A catalogue position is tied to a reference epoch. Earth’s axis slowly precesses, so equatorial coordinates drift over long intervals; proper motion can also change a nearby star’s position. A star chart and an observing date should therefore use compatible epochs when precision matters.',
+          'Earth’s atmosphere bends incoming light, lifting objects close to the horizon to a slightly higher apparent altitude. Refraction is strongest near the horizon and depends on atmospheric conditions. For introductory Olympiad geometry, first solve the unrefracted model, then state whether a correction is required.',
+        ],
+        figure: { kind: 'celestial-sphere', title: 'A reference frame belongs to an epoch', caption: 'Precession slowly changes the equatorial reference frame; atmospheric refraction changes the apparent direction near the horizon.' },
+        takeaway: 'State whether an answer is geometric or apparent, and whether it assumes a particular epoch or ideal horizon.',
+      },
+    ],
+    equations: [
+      {
+        title: 'Hour angle from local sidereal time', latex: 'H = \mathrm{LST} - \alpha',
+        variables: [
+          { symbol: 'H', meaning: 'hour angle, positive westward from the meridian' },
+          { symbol: 'LST', meaning: 'local sidereal time' },
+          { symbol: 'α', meaning: 'right ascension of the target' },
+        ],
+        note: 'Use the same angular units and wrap the result consistently around 24 h or 360°.',
+      },
+      {
+        title: 'Altitude from equatorial coordinates', latex: '\\sin h = \\sin \\phi \\sin \\delta + \\cos \\phi \\cos \\delta \\cos H',
+        variables: [
+          { symbol: 'h', meaning: 'geometric altitude above the ideal horizon' },
+          { symbol: 'φ', meaning: 'observer latitude' },
+          { symbol: 'δ', meaning: 'target declination' },
+          { symbol: 'H', meaning: 'hour angle' },
+        ],
+        note: 'This determines altitude, not azimuth. Use a second relation and state the azimuth convention when direction is required.',
+      },
+      {
+        title: 'Meridian altitude', latex: 'h_{\\max} = 90^\\circ - |\\phi - \\delta|',
+        variables: [
+          { symbol: 'hmax', meaning: 'altitude at upper meridian transit' },
+          { symbol: 'φ', meaning: 'observer latitude' },
+          { symbol: 'δ', meaning: 'target declination' },
+        ],
+        note: 'Assumes the object transits above the horizon and ignores refraction.',
+      },
+      {
+        title: 'Rise and set hour angle', latex: '\\cos H_0 = -\\tan \\phi \\tan \\delta',
+        variables: [
+          { symbol: 'H₀', meaning: 'absolute hour angle at geometric horizon crossing' },
+          { symbol: 'φ', meaning: 'observer latitude' },
+          { symbol: 'δ', meaning: 'target declination' },
+        ],
+        note: 'A real H₀ exists only when the right-hand side lies between −1 and +1; the formula assumes a level, unrefracted horizon.',
+      },
+    ],
+    comparison: {
+      title: 'Choose coordinates for the question being asked',
+      left: { label: 'Equatorial frame', title: 'Where is the object on the sky map?', body: 'Right ascension and declination are useful for catalogues and remain nearly fixed over one night.', accent: 'blue' },
+      right: { label: 'Local horizon frame', title: 'Where do I point right now?', body: 'Altitude and azimuth depend on location and time, so they are useful for observing and telescope pointing.', accent: 'amber' },
+    },
+    interactive: 'coordinates',
+    interactiveTitle: 'Move the observer and the hour angle',
+    interactiveDescription: 'Use the coordinate explorer to see how latitude, declination, and hour angle set a target’s altitude in the local sky.',
+    example: { title: 'A star crossing the Dhaka meridian', body: 'Take Dhaka’s latitude as approximately 23.8° N and a star’s declination as +20°. At upper transit, H = 0, so hmax = 90° − |23.8° − 20°|.', result: 'The star reaches about 86.2° altitude, a few degrees south of the zenith. The estimate ignores atmospheric refraction.' },
+    insight: 'Convert right-ascension hours to angle only when needed: 1 h = 15°. Mixing the time and angle forms is a common source of factor-of-15 errors.',
+    misconception: 'Right ascension is not the same as local time or hour angle. A star with a fixed right ascension can be high in the sky at one time and below the horizon at another.',
+    summary: [
+      'Draw the celestial sphere and local horizon before using a coordinate formula; name the frame and sign convention.',
+      'Local sidereal time minus right ascension gives hour angle. At meridian transit, the hour angle is zero.',
+      'Latitude and declination determine a star’s path and visibility. State the ideal-horizon and refraction assumptions.',
+    ],
+  },
+  'photometry-instrumentation': {
+    slug: 'photometry-instrumentation',
+    number: '03',
+    title: 'Photometry & Instrumentation',
+    subtitle: 'Measure light before you interpret it.',
+    description: 'Follow light from source to detector: flux and luminosity, magnitude and colour, telescope aperture, detector response, noise, and calibration. These are core tools for quantitative theory and data-analysis problems.',
+    readingTime: '34 minute chapter',
+    references: [
+      { author: 'H. Karttunen et al.', title: 'Fundamental Astronomy', edition: '6th edition, 2017' },
+      { author: 'R. H. Henden & R. H. Kaitchuck', title: 'Astronomical Photometry', edition: '1982' },
+      { author: 'B. W. Carroll & D. A. Ostlie', title: 'An Introduction to Modern Astrophysics', edition: '2nd edition, 2007' },
+    ],
+    heroFigure: { kind: 'detector-workflow', title: 'A brightness measurement is a chain of evidence', caption: 'Photons pass through optics, a bandpass, and a detector; calibration and uncertainty determine what can be inferred.' },
+    objectives: [
+      'Distinguish luminosity, flux, magnitude, colour index, and surface brightness.',
+      'Compare collecting area and ideal angular resolution for different apertures.',
+      'Interpret detector counts using photon statistics, background, and read noise.',
+      'Explain why calibration, bandpass, atmospheric extinction, and uncertainty matter.',
+    ],
+    layers: [
+      { name: 'Foundation', description: 'Translate between measured flux and logarithmic magnitudes.' },
+      { name: 'Measurement', description: 'Track how the telescope, filter, atmosphere, and detector shape the signal.' },
+      { name: 'Olympiad practice', description: 'Read axes, ratios, error bars, units, and instrument limits from data.' },
+    ],
+    steps: [
+      { title: 'Name what is measured', body: 'A detector records a signal in a chosen bandpass. Flux is received power per unit area; luminosity is the source’s total emitted power. Distance and extinction connect the two, so a bright-looking object is not automatically intrinsically powerful.' },
+      { title: 'Match the scale to the question', body: 'Flux ratios are linear; magnitudes are logarithmic and run backward. Colour compares magnitudes in different filters, so it depends on both the source spectrum and the chosen bandpasses.' },
+      { title: 'Follow photons through the instrument', body: 'A larger aperture collects more light, while wavelength and aperture set the ideal diffraction limit. Real resolution can be limited by atmospheric seeing, optical quality, pixel sampling, or contrast.' },
+      { title: 'Calibrate and report uncertainty', body: 'Bias, dark current, flat-field response, sky background, and read noise affect recorded counts. Comparison stars or standard sources help set a zero point; a defensible result also states its uncertainty and observing conditions.' },
+    ],
+    sections: [
+      {
+        id: 'flux-luminosity-distance', label: '01 / Flux and luminosity', title: 'Distance spreads the same luminosity over more area',
+        paragraphs: [
+          'Luminosity L is the total energy emitted per second by a source. Flux F is the power received per square metre. If emission is isotropic and light travels through transparent space, the same luminosity crosses a sphere of area 4πd², so flux falls as the inverse square of distance.',
+          'The inverse-square relation is a model, not a universal correction. Dust absorbs or scatters light, sources can emit anisotropically, and an instrument only measures a selected wavelength range. Keep the bandpass and any extinction correction explicit when comparing observations.',
+        ],
+        figure: { kind: 'blackbody', title: 'Observed flux depends on distance and wavelength', caption: 'The spectral energy distribution describes how emitted power is distributed by wavelength; distance dims the received flux without changing the idealized spectral shape.' },
+        takeaway: 'Separate intrinsic power from received brightness, and state whether the measured flux is bolometric or band-limited.',
+      },
+      {
+        id: 'magnitude-scale', label: '02 / Magnitudes', title: 'A five-magnitude step means a factor of one hundred',
+        paragraphs: [
+          'The magnitude scale compresses a wide range of brightness into manageable numbers. A smaller magnitude means a brighter source. A difference of five magnitudes corresponds to a factor of one hundred in flux; one magnitude corresponds to a factor of about 2.512.',
+          'Apparent magnitude m describes how bright the source appears in a specified photometric system. Absolute magnitude M is the apparent magnitude the source would have at 10 parsecs, after the chosen extinction convention is applied. Do not compare magnitudes from different filters as if they were the same measurement.',
+        ],
+        figure: { kind: 'signal-to-noise', title: 'A logarithmic scale turns large flux ratios into small steps', caption: 'The plotted relation is conceptual: magnitudes decrease as measured flux increases. Real catalogues specify their filters and zero points.' },
+        takeaway: 'Check the sign: if F₁ > F₂, then m₁ < m₂ in the same band and magnitude system.',
+      },
+      {
+        id: 'colors-and-bandpasses', label: '03 / Filters and colour', title: 'Colour is a comparison between measurements',
+        paragraphs: [
+          'A filter transmits a defined range of wavelengths. A star measured through two filters receives two magnitudes; their difference is a colour index. A bluer colour often indicates a hotter stellar photosphere, but dust reddening, emission lines, and filter response can change the observed colour.',
+          'The measured signal is not simply the source’s value at one wavelength: it is weighted by the source spectrum, filter transmission, optics, detector efficiency, and atmosphere. This is why photometric systems define standard filters and zero points, and why data reduction records which system was used.',
+        ],
+        figure: { kind: 'electromagnetic-spectrum', title: 'Filters select different parts of the spectrum', caption: 'A photometric band is a wavelength response, not a single exact colour. Filter curves and detector sensitivity shape the measured signal.' },
+        takeaway: 'A colour index is meaningful only with its filter pair, zero points, and any relevant extinction correction.',
+      },
+      {
+        id: 'aperture-and-resolution', label: '04 / Telescopes', title: 'Aperture gathers light; wavelength sets the ideal detail',
+        paragraphs: [
+          'For a circular aperture, collecting area grows as the square of diameter. A telescope twice as wide can collect about four times as many photons in the same exposure, before losses from mirrors, filters, atmosphere, and detector efficiency.',
+          'Diffraction sets an ideal angular-resolution scale proportional to wavelength divided by aperture. This is not the same as magnification. Ground-based seeing, optical alignment, contrast, and the detector’s pixel scale can keep a real image from reaching the diffraction limit.',
+        ],
+        figure: { kind: 'telescope-optics', title: 'Aperture controls light collection and diffraction', caption: 'Idealized rays show the light path. Central obstructions, aberrations, seeing, coatings, and detector sampling are omitted.' },
+        takeaway: 'When comparing telescopes, ask whether the question is about light collection, angular resolution, or usable image detail.',
+      },
+      {
+        id: 'detectors-noise-calibration', label: '05 / Data and uncertainty', title: 'A count becomes a measurement only after calibration',
+        paragraphs: [
+          'Photons arrive discretely, so source and sky counts have Poisson uncertainty. Read noise and dark current add further contributions. A longer exposure usually improves signal-to-noise, but saturation, changing sky, cosmic rays, and systematic errors limit the benefit.',
+          'A simplified CCD reduction subtracts a bias and dark signal, then divides by a normalized flat field. In an Olympiad data task, inspect axes and units first, identify the measured quantity, estimate scatter or uncertainty, and avoid claiming precision finer than the data support.',
+        ],
+        figure: { kind: 'detector-workflow', title: 'Raw counts pass through calibration steps', caption: 'The pipeline is simplified; practical reductions also track bad pixels, uncertainty arrays, linearity, cosmic rays, and astrometric solutions.' },
+        takeaway: 'Show how the uncertainty was estimated and distinguish random scatter from calibration systematics.',
+      },
+    ],
+    equations: [
+      {
+        title: 'Inverse-square flux law', latex: 'F = \\frac{L}{4\\pi d^2}',
+        variables: [
+          { symbol: 'F', meaning: 'received flux integrated over the stated wavelength range' },
+          { symbol: 'L', meaning: 'source luminosity over the corresponding range' },
+          { symbol: 'd', meaning: 'distance to the source' },
+        ],
+        note: 'Assumes isotropic emission and negligible absorption or scattering between source and observer.',
+      },
+      {
+        title: 'Magnitude difference', latex: 'm_1-m_2=-2.5\\log_{10}\\left(\\frac{F_1}{F_2}\\right)',
+        variables: [
+          { symbol: 'm₁, m₂', meaning: 'magnitudes in the same photometric band and system' },
+          { symbol: 'F₁, F₂', meaning: 'calibrated fluxes measured consistently' },
+        ],
+        note: 'A brighter source has a smaller magnitude; a 100:1 flux ratio is a 5-magnitude difference.',
+      },
+      {
+        title: 'Distance modulus with extinction', latex: 'm-M=5\\log_{10}\\left(\\frac{d}{10\\,\\mathrm{pc}}\\right)+A',
+        variables: [
+          { symbol: 'm', meaning: 'apparent magnitude' },
+          { symbol: 'M', meaning: 'absolute magnitude at 10 parsecs' },
+          { symbol: 'd', meaning: 'distance in parsecs' },
+          { symbol: 'A', meaning: 'extinction in the same band, in magnitudes' },
+        ],
+        note: 'Use a consistent photometric band and extinction convention. Set A = 0 only when extinction is negligible or already corrected.',
+      },
+      {
+        title: 'Diffraction-limited angular resolution', latex: '\\theta_R \\approx 1.22\\frac{\\lambda}{D}',
+        variables: [
+          { symbol: 'θR', meaning: 'Rayleigh angular separation in radians' },
+          { symbol: 'λ', meaning: 'observing wavelength' },
+          { symbol: 'D', meaning: 'diameter of a circular aperture' },
+        ],
+        note: 'This ideal limit excludes atmosphere, optical errors, contrast, and detector sampling.',
+      },
+    ],
+    comparison: {
+      title: 'Keep source physics separate from instrument response',
+      left: { label: 'Astrophysical source', title: 'What light did the object emit?', body: 'Luminosity and spectrum describe the source before distance, dust, filters, and detector efficiency shape the observation.', accent: 'amber' },
+      right: { label: 'Measured signal', title: 'What did the instrument record?', body: 'Counts and magnitudes depend on distance, passband, throughput, calibration, background, and uncertainty.', accent: 'blue' },
+    },
+    interactive: null,
+    interactiveTitle: 'Photometry measurement model',
+    interactiveDescription: 'Use the equations, units, and assumptions to interpret measured brightness.',
+    example: { title: 'A hundred-to-one brightness ratio', body: 'Two stars are measured through the same filter. Star A delivers 100 times the calibrated flux of star B, so mA − mB = −2.5 log₁₀(100).', result: 'Star A is 5 magnitudes brighter: its numerical magnitude is five lower than star B’s.' },
+    insight: 'Photometry questions often become simple once the measurement is named: identify the filter, convert the flux ratio, and only then infer a physical property.',
+    misconception: 'Magnitude is not a linear brightness scale, and apparent magnitude alone does not reveal intrinsic luminosity without distance and extinction information.',
+    summary: [
+      'Flux is received power per area; luminosity is emitted power. In the transparent isotropic model, flux falls as distance squared.',
+      'Magnitudes are logarithmic and reverse the brightness order. Always keep bandpasses, zero points, and extinction in view.',
+      'A telescope and detector change the signal. Calibration, uncertainty, and instrument limits are part of the scientific result.',
+    ],
+  },
+  'solar-system-astronomy': {
+    slug: 'solar-system-astronomy',
+    number: '05',
+    title: 'Solar System Astronomy',
+    subtitle: 'Understand the geometry behind familiar skies.',
+    description: 'Connect orbital structure to the changing sky: planetary motion, seasons, lunar phases, eclipses, synodic cycles, and small Solar System bodies. The emphasis is on explaining what an observer sees with a clear physical model.',
+    readingTime: '30 minute chapter',
+    references: [
+      { author: 'H. Karttunen et al.', title: 'Fundamental Astronomy', edition: '6th edition, 2017' },
+      { author: 'B. W. Carroll & D. A. Ostlie', title: 'An Introduction to Modern Astrophysics', edition: '2nd edition, 2007' },
+    ],
+    heroFigure: { kind: 'seasons', title: 'Earth’s axial tilt changes sunlight through the year', caption: 'Seasons follow the Sun’s declination and day length, not a large annual change in Earth–Sun distance.' },
+    objectives: [
+      'Explain seasons, lunar phases, and eclipses using Sun–Earth–Moon geometry.',
+      'Distinguish sidereal, synodic, and orbital periods in Solar System questions.',
+      'Use angular size and Kepler’s law to compare planets and their apparent motion.',
+      'Recognize the roles of orbital inclination, nodes, and observing geometry.',
+    ],
+    layers: [
+      { name: 'Foundation', description: 'Draw the Sun, Earth, Moon, and orbital plane from the observer’s point of view.' },
+      { name: 'Understanding', description: 'Connect orbital periods and axial tilt to the sky’s repeating patterns.' },
+      { name: 'Olympiad practice', description: 'Keep scale, phase angle, elongation, and viewpoint explicit in each sketch.' },
+    ],
+    steps: [
+      { title: 'Draw the system in three dimensions', body: 'Begin with the orbital plane and the direction of sunlight. Add the observer and mark which hemisphere is tilted toward the Sun. A simple diagram often resolves a phase, season, or eclipse question before the arithmetic begins.' },
+      { title: 'Separate orbit from appearance', body: 'A planet’s orbit is a physical path; its apparent motion is the direction we see against the background stars from moving Earth. This changing viewpoint explains elongation, opposition, conjunction, and retrograde loops.' },
+      { title: 'Check alignments and timescales', body: 'Lunar phases repeat on a synodic month, not the Moon’s sidereal orbital period. Eclipses need near-alignment at a node because the Moon’s orbit is tilted to Earth’s orbital plane.' },
+    ],
+    sections: [
+      {
+        id: 'solar-system-architecture', label: '01 / Architecture', title: 'Scale and orbital shape set the framework',
+        paragraphs: [
+          'The Solar System is organized around the Sun’s gravity, but its members occupy very different scales. The astronomical unit is a useful average Earth–Sun distance; planetary sizes are tiny compared with the gaps between their orbits. Sketches often exaggerate object sizes, so read their labels before estimating.',
+          'For a planet orbiting the Sun, the semi-major axis sets its orbital scale and Kepler’s third law links that scale to period. Eccentricity describes how stretched the orbit is. The same geometry underlies planetary seasons, apparent motion, and spacecraft observations.',
+        ],
+        figure: { kind: 'orbit', title: 'An orbit is defined by size, shape, and focus', caption: 'The ellipse is schematic. Distances and planetary sizes in Solar System diagrams are rarely shown on one common scale.' },
+        takeaway: 'Check whether a diagram is to scale before using its drawn size or spacing as numerical evidence.',
+      },
+      {
+        id: 'earth-seasons', label: '02 / Earth and Sun', title: 'Axial tilt—not distance—makes the seasons',
+        paragraphs: [
+          'Earth’s rotation axis is tilted by about 23.4° relative to the plane of its orbit. As Earth travels around the Sun, each hemisphere alternately leans toward and away from the Sun. Sunlight then arrives at a higher or lower noon angle and daylight lasts longer or shorter.',
+          'The Northern Hemisphere summer occurs when it is tilted toward the Sun, even though Earth is near aphelion in early July. The Southern Hemisphere experiences the opposite season at the same time. The tilt changes the distribution and duration of sunlight; it does not substantially change the total solar energy reaching Earth over the year.',
+        ],
+        figure: { kind: 'seasons', title: 'Tilt changes the Sun’s height and daylight length', caption: 'Earth’s orbit is drawn highly elliptical for clarity; the real orbit is nearly circular. The axis keeps nearly the same direction over one revolution.' },
+        takeaway: 'For a seasons question, draw the axis direction first and compare solar angle and day length in each hemisphere.',
+      },
+      {
+        id: 'lunar-phases', label: '03 / Moon', title: 'Phases show how much of the lit half we can see',
+        paragraphs: [
+          'The Sun always illuminates roughly one half of the Moon. As the Moon orbits Earth, the fraction of that sunlit hemisphere visible from Earth changes, producing the familiar sequence from new Moon through crescent, quarter, gibbous, and full Moon.',
+          'The phase cycle takes about 29.53 days because Earth moves along its orbit while the Moon completes one revolution relative to the stars. The synodic month is therefore longer than the Moon’s sidereal orbital period. The phases are not caused by Earth’s shadow; that shadow produces a lunar eclipse only during a suitable alignment.',
+        ],
+        figure: { kind: 'moon-phases', title: 'The phase depends on the Sun–Earth–Moon angle', caption: 'The Moon’s orbit is shown in a top-down view. The illuminated half always faces the Sun; the visible fraction changes around the orbit.' },
+        takeaway: 'Place the Sun outside the diagram, illuminate the Moon away from the Sun, then view the Moon from Earth to determine its phase.',
+      },
+      {
+        id: 'eclipse-geometry', label: '04 / Eclipses', title: 'An eclipse needs alignment at an orbital node',
+        paragraphs: [
+          'A solar eclipse occurs when the Moon passes between Earth and the Sun near new Moon. A lunar eclipse occurs when the Moon passes through Earth’s shadow near full Moon. The Moon’s orbit is inclined by about 5° to the ecliptic, so most new and full Moons pass above or below the required line-up.',
+          'The nodes are where the Moon’s orbital plane crosses the ecliptic. Eclipse seasons occur when the Sun is near a node at the same time as a new or full Moon. The umbra is the darkest central shadow; the penumbra is the lighter outer region. The exact appearance depends on the geometry and observer location.',
+        ],
+        figure: { kind: 'eclipses', title: 'The Moon’s orbital tilt prevents monthly eclipses', caption: 'The shadow cones and orbit inclination are exaggerated. Solar and lunar eclipses occur only near a node and the appropriate lunar phase.' },
+        takeaway: 'Phase alone is not enough: an eclipse also requires the Moon to be near the ecliptic plane at a node.',
+      },
+      {
+        id: 'planetary-apparent-motion', label: '05 / Planetary motion', title: 'Earth’s moving viewpoint creates synodic cycles',
+        paragraphs: [
+          'Inferior planets orbit inside Earth’s orbit and stay near the Sun in our sky; superior planets orbit outside Earth’s orbit and can reach opposition. As Earth and another planet move at different rates, their line of sight against the stars changes. A planet can appear to reverse direction temporarily when Earth overtakes it; the planet does not reverse its orbit.',
+          'The synodic period is the time between repeating alignments as seen from Earth, such as one opposition of Mars to the next. It depends on both orbital periods. Sky maps and planetarium simulations help connect this relative motion to elongation, conjunction, opposition, and retrograde motion.',
+        ],
+        figure: { kind: 'solar-sidereal', title: 'Observed cycles depend on Earth’s motion too', caption: 'A repeating alignment is measured relative to the observer’s changing line of sight, not just one body’s orbital period.' },
+        takeaway: 'Use a relative-motion diagram to decide whether orbital rates add or subtract before calculating a synodic period.',
+      },
+      {
+        id: 'small-bodies', label: '06 / Small bodies', title: 'Asteroids and comets preserve clues to Solar System history',
+        paragraphs: [
+          'Asteroids are mostly rocky or metallic small bodies, while comets contain substantial volatile ice that can form a coma and tails as solar heating increases. Their orbits range from nearly circular to highly eccentric and inclined. Meteor showers occur when Earth crosses debris streams, not because individual meteoroids are stars.',
+          'The Kuiper belt and more distant reservoirs contain icy bodies; impacts and orbital resonances can move small objects into new paths. For Olympiad problems, read the orbit diagram, identify the reference body and units, and distinguish a meteoroid in space from a meteor in the atmosphere and a meteorite on the ground.',
+        ],
+        figure: { kind: 'orbit', title: 'Small bodies occupy a wide range of orbital paths', caption: 'Illustrative orbits show that eccentricity and inclination vary. The diagram does not represent the actual number or scale of Solar System objects.' },
+        takeaway: 'Classify a small body from its physical nature and location; do not infer composition from orbit shape alone.',
+      },
+    ],
+    equations: [
+      {
+        title: 'Kepler’s third law around the Sun', latex: 'P^2 \\approx a^3',
+        variables: [
+          { symbol: 'P', meaning: 'orbital period in years' },
+          { symbol: 'a', meaning: 'semi-major axis in astronomical units' },
+        ],
+        note: 'This convenient Solar-System form assumes the Sun dominates the mass and uses these specific units.',
+      },
+      {
+        title: 'Synodic period of two orbiting bodies', latex: '\\frac{1}{S}=\\left|\\frac{1}{P_1}-\\frac{1}{P_2}\\right|',
+        variables: [
+          { symbol: 'S', meaning: 'time between repeating relative alignments' },
+          { symbol: 'P₁, P₂', meaning: 'sidereal orbital periods in the same units' },
+        ],
+        note: 'The absolute difference handles inner and outer planets; choose the correct physical interpretation for the alignment being studied.',
+      },
+      {
+        title: 'Small-angle angular diameter', latex: '\\theta \\approx \\frac{D}{d}',
+        variables: [
+          { symbol: 'θ', meaning: 'angular diameter in radians for a small angle' },
+          { symbol: 'D', meaning: 'physical diameter of the object' },
+          { symbol: 'd', meaning: 'distance from observer to object' },
+        ],
+        note: 'Use radians in the ratio. Convert to degrees, arcminutes, or arcseconds only after calculating.',
+      },
+    ],
+    comparison: {
+      title: 'Separate physical motion from the view from Earth',
+      left: { label: 'Sidereal cycle', title: 'What is the orbital period?', body: 'Measure a body’s revolution relative to the distant stars; this describes its orbit around the Sun.', accent: 'blue' },
+      right: { label: 'Synodic cycle', title: 'When does the same alignment repeat?', body: 'Measure the changing Earth–planet geometry; this sets opposition, conjunction, and phase-repeat intervals.', accent: 'amber' },
+    },
+    interactive: null,
+    interactiveTitle: 'Solar System geometry explorer',
+    interactiveDescription: 'Use a labeled sketch or sky simulation to track the changing Earth–planet viewpoint.',
+    example: { title: 'How often does Mars reach opposition?', body: 'Using Earth’s orbital period of 1.00 year and Mars’s period of about 1.88 years, the synodic period is 1 / |1/1.00 − 1/1.88| years.', result: 'The result is about 2.14 years, or roughly 780 days between oppositions. The calculation uses circular, coplanar orbital periods as a first model.' },
+    insight: 'A strong Olympiad answer names the viewpoint: “as seen from Earth” often signals a synodic or apparent-motion question.',
+    misconception: 'The seasons are not caused by Earth being much closer to the Sun in summer. Axial tilt changes solar angle and day length, and the two hemispheres have opposite seasons.',
+    summary: [
+      'Use a three-dimensional geometry sketch for seasons, phases, and eclipses; the observer’s viewpoint matters.',
+      'The synodic period describes repeating alignments from Earth and differs from a body’s sidereal orbital period.',
+      'Small-body classifications, angular sizes, and planet visibility depend on physical scale, orbit, and observing geometry.',
+    ],
+  },
   'celestial-mechanics': {
     slug: 'celestial-mechanics',
-    number: '03',
+    number: '04',
     title: 'Celestial Mechanics',
     subtitle: 'Gravity writes the paths of worlds.',
     description: 'Learn why an orbit has its shape, why a planet speeds up near its star, and how energy helps predict whether an object will return or escape. Each idea builds from a labeled picture to the equation that describes it.',
@@ -206,13 +598,13 @@ export const noteChapters: Record<string, NoteChapter> = {
   },
   'stellar-astronomy': {
     slug: 'stellar-astronomy',
-    number: '01',
+    number: '06',
     title: 'Stellar Astronomy',
     subtitle: 'A star is a spectrum with a life story.',
     description: 'Learn how astronomers turn a star’s light into clues about its temperature, size, and life story. Start with the spectrum, place the star on the H–R diagram, then connect its mass to how it lives and dies.',
     readingTime: '30 minute chapter',
     references: [
-      { author: 'B. W. Carroll & D. A. Ostlie', title: 'An Introduction to Modern Astrophysics', edition: '2nd edition, 2017' },
+      { author: 'B. W. Carroll & D. A. Ostlie', title: 'An Introduction to Modern Astrophysics', edition: '2nd edition, 2007' },
       { author: 'R. Kippenhahn, A. Weigert & A. Weiss', title: 'Stellar Structure and Evolution', edition: '2nd edition, 2012' },
     ],
     heroFigure: { kind: 'hr-diagram', title: 'The H–R diagram is a map of stellar physics', caption: 'Temperature decreases to the right; luminosity rises upward. Stars gather in regions because their structure and energy transport are constrained by physics.' },
@@ -364,13 +756,13 @@ export const noteChapters: Record<string, NoteChapter> = {
   },
   cosmology: {
     slug: 'cosmology',
-    number: '02',
+    number: '08',
     title: 'Cosmology',
     subtitle: 'Measure the universe by how it changes.',
     description: 'Follow three kinds of evidence—the stretching of light, the afterglow of the early universe, and distance measurements—to understand how the universe changes. We separate what astronomers measure from what a model helps them infer.',
     readingTime: '29 minute chapter',
     references: [
-      { author: 'Barbara Ryden', title: 'Introduction to Cosmology', edition: '2nd edition, 2017' },
+      { author: 'Barbara Ryden', title: 'Introduction to Cosmology', edition: '2nd edition, 2007' },
       { author: 'Scott Dodelson', title: 'Modern Cosmology', edition: '2003' },
     ],
     heroFigure: { kind: 'cosmic-expansion', title: 'Expansion changes separations, not the coordinate labels', caption: 'Comoving markers stay fixed in the expanding coordinate grid while their proper separations scale with a(t). The grid has no preferred centre.' },
@@ -497,7 +889,7 @@ export const noteChapters: Record<string, NoteChapter> = {
   },
   'galactic-astronomy': {
     slug: 'galactic-astronomy',
-    number: '04',
+    number: '07',
     title: 'Galactic Astronomy',
     subtitle: 'Galaxies are ecosystems of matter and light.',
     description: 'See a galaxy as a changing system of stars, gas, dust, and dark matter. Learn how astronomers use motion and bent light to infer mass that cannot be seen directly.',
@@ -620,7 +1012,7 @@ export const noteChapters: Record<string, NoteChapter> = {
   },
   'observational-astronomy': {
     slug: 'observational-astronomy',
-    number: '05',
+    number: '02',
     title: 'Observational Astronomy',
     subtitle: 'Every measurement begins with a direction.',
     description: 'Start by locating an object in the sky, then follow its light into a telescope and detector. See how careful measurements reveal distance, motion, and physical properties—and where uncertainty enters.',
