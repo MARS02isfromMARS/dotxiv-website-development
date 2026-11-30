@@ -4,6 +4,9 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Clock3, RotateCcw, X } from 'lucide-react'
 import { ConstellationImage } from '@/components/constellation-image'
+import { QuizChallenge } from '@/components/quiz-challenge'
+import { recordQuizChallengeResult } from '@/app/actions/social'
+import type { FriendOption } from '@/lib/social-types'
 import {
   constellations,
   getConstellationQuizPhotos,
@@ -54,7 +57,14 @@ function writeQuizHistory(history: QuizHistory) {
   }
 }
 
-export function ConstellationQuiz({ onClose }: { onClose: () => void }) {
+type ConstellationQuizProps = {
+  onClose: () => void
+  challengeId?: string
+  signedIn: boolean
+  friends: FriendOption[]
+}
+
+export function ConstellationQuiz({ onClose, challengeId, signedIn, friends }: ConstellationQuizProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -71,6 +81,8 @@ export function ConstellationQuiz({ onClose }: { onClose: () => void }) {
   const [currentRecord, setCurrentRecord] = useState<QuizRecord | null>(null)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [challengeMessage, setChallengeMessage] = useState('')
+  const challengeResultRecordedRef = useRef(false)
 
   const startSession = useCallback(() => {
     if (preparationTimerRef.current !== null) window.clearTimeout(preparationTimerRef.current)
@@ -165,10 +177,23 @@ export function ConstellationQuiz({ onClose }: { onClose: () => void }) {
     }
   }, [currentQuestion, phase, questionIndex, submitQuestion])
 
-  const advanceQuestion = useCallback(() => {
+  const advanceQuestion = useCallback(async () => {
     if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current)
     if (questionIndex + 1 >= QUIZ_LENGTH) {
       setPhase('results')
+      if (challengeId && !challengeResultRecordedRef.current) {
+        challengeResultRecordedRef.current = true
+        setChallengeMessage('Saving your challenge score…')
+        const finalScore = records.filter((record) => record.status === 'correct').length
+        try {
+          const result = await recordQuizChallengeResult(challengeId, 'constellation', finalScore)
+          setChallengeMessage(result.message)
+          if (!result.success) challengeResultRecordedRef.current = false
+        } catch {
+          setChallengeMessage('We could not share your score. You can retry by finishing the test again.')
+          challengeResultRecordedRef.current = false
+        }
+      }
       return
     }
     setQuestionIndex((index) => index + 1)
@@ -176,7 +201,7 @@ export function ConstellationQuiz({ onClose }: { onClose: () => void }) {
     draftRef.current = ''
     setCurrentRecord(null)
     setPhase('question')
-  }, [questionIndex])
+  }, [challengeId, questionIndex, records])
 
   useEffect(() => {
     if (phase !== 'feedback') return
@@ -335,6 +360,19 @@ export function ConstellationQuiz({ onClose }: { onClose: () => void }) {
               <div><span>INCORRECT</span><strong>{incorrectCount}</strong></div>
               <div><span>UNANSWERED</span><strong>{unansweredCount}</strong></div>
             </div>
+
+            {challengeId && (
+              <p className="quiz-challenge__completion" role="status">
+                {challengeMessage || 'Your challenge score will be saved when this test finishes.'}
+              </p>
+            )}
+            <QuizChallenge
+              quizType="constellation"
+              score={correctCount}
+              totalQuestions={QUIZ_LENGTH}
+              signedIn={signedIn}
+              friends={friends}
+            />
 
             <div className="constellation-quiz__result-actions">
               <button className="constellation-button constellation-button--primary" type="button" onClick={() => setReviewOpen((open) => !open)} aria-expanded={reviewOpen}>

@@ -2,12 +2,23 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ChevronDown, Menu, Search, X } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { ChevronDown, Menu, Search, UserRound, X } from 'lucide-react'
 import { noteSections } from '@/data/notes'
+import { ProfileAvatar } from '@/components/profile-avatar'
+import { authClient } from '@/lib/auth-client'
 
 export function SiteHeader() {
+  const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { data: session } = authClient.useSession()
   const closeMenu = () => setMenuOpen(false)
+
+  async function handleSignOut() {
+    await authClient.signOut()
+    closeMenu()
+    router.refresh()
+  }
 
   return (
     <header className="site-header">
@@ -46,15 +57,45 @@ export function SiteHeader() {
         <Link className="nav-search" href="/notes" aria-label="Search notes"><Search size={18} /></Link>
       </nav>
 
-      <button
-        type="button"
-        className="mobile-menu"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? <X size={21} /> : <Menu size={21} />}
-      </button>
+      <div className="site-header__actions">
+        <details className="account-menu">
+          <summary aria-label={session?.user ? `Open account menu for ${session.user.name}` : 'Log in or create an account'}>
+            <span className="account-menu__avatar" aria-hidden="true">
+              {session?.user ? (
+                <ProfileAvatar name={session.user.name} image={session.user.image ?? null} decorative />
+              ) : (
+                <UserRound aria-hidden="true" />
+              )}
+            </span>
+            <span className="account-menu__label">{session?.user ? 'Account' : 'Sign in'}</span>
+            <ChevronDown className="account-menu__chevron" aria-hidden="true" />
+          </summary>
+          <div className="account-menu__panel">
+            {session?.user ? (
+              <>
+                <p className="account-menu__identity">{session.user.name}</p>
+                <Link href="/account" onClick={closeMenu}>Profile &amp; friends</Link>
+                <button type="button" onClick={handleSignOut}>Sign out</button>
+              </>
+            ) : (
+              <>
+                <Link href="/sign-in" onClick={closeMenu}>Log in</Link>
+                <Link href="/sign-up" onClick={closeMenu}>Create account</Link>
+              </>
+            )}
+          </div>
+        </details>
+
+        <button
+          type="button"
+          className="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+      </div>
 
       {menuOpen && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -73,6 +114,14 @@ export function SiteHeader() {
           <Link href="/#community" onClick={closeMenu}>Community</Link>
           <Link href="/#contact" onClick={closeMenu}>Contact</Link>
           <Link href="/resources" onClick={closeMenu}>More resources</Link>
+          {session?.user ? (
+            <Link href="/account" onClick={closeMenu}>Your profile &amp; friends</Link>
+          ) : (
+            <div className="mobile-nav__auth">
+              <Link href="/sign-in" onClick={closeMenu}>Log in</Link>
+              <Link href="/sign-up" onClick={closeMenu}>Create account</Link>
+            </div>
+          )}
         </nav>
       )}
     </header>

@@ -1,11 +1,13 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react'
 import { MessierQuiz } from '@/components/messier-quiz'
 import { messierObjects } from '@/data/messier'
 import { getMessierCategory, matchesMessierSearch } from '@/lib/messier'
 import type { MessierCategory } from '@/lib/messier'
+import type { FriendOption } from '@/lib/social-types'
 
 const filters: { id: 'all' | MessierCategory; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -15,10 +17,17 @@ const filters: { id: 'all' | MessierCategory; label: string }[] = [
   { id: 'other', label: 'Other' },
 ]
 
-export function MessierCatalog() {
+type MessierCatalogProps = {
+  signedIn: boolean
+  friends: FriendOption[]
+  challengeId?: string
+}
+
+export function MessierCatalog({ signedIn, friends, challengeId }: MessierCatalogProps) {
+  const router = useRouter()
   const [query, setQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]['id']>('all')
-  const [quizOpen, setQuizOpen] = useState(false)
+  const [quizOpen, setQuizOpen] = useState(Boolean(challengeId))
 
   const filteredObjects = useMemo(() => messierObjects.filter((object) => {
     const matchesFilter = activeFilter === 'all' || getMessierCategory(object.type) === activeFilter
@@ -164,7 +173,17 @@ export function MessierCatalog() {
         </section>
       </div>
 
-      {quizOpen && <MessierQuiz onClose={() => setQuizOpen(false)} />}
+      {quizOpen && (
+        <MessierQuiz
+          onClose={() => {
+            setQuizOpen(false)
+            if (challengeId) router.replace('/messier', { scroll: false })
+          }}
+          challengeId={challengeId}
+          signedIn={signedIn}
+          friends={friends}
+        />
+      )}
     </>
   )
 }
