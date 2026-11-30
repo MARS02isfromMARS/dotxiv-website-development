@@ -88,14 +88,14 @@ export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
             const chapter = noteChapters[area.slug]
             return (
               <article className="notes-path-card" id={area.slug} key={area.slug}>
-                <div className="notes-path-card__top"><span>{chapter?.number ?? area.number}</span><span><Layers3 size={14} aria-hidden="true" /> Visual chapter</span></div>
+                <div className="notes-path-card__top"><span>{chapter?.number ?? area.number}</span><span><Layers3 size={14} aria-hidden="true" /> Study chapter</span></div>
                 <h3><Link href={`/notes/${area.slug}`}>{area.title}<ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
                 <p className="notes-path-card__lede">{chapter?.subtitle ?? area.description}</p>
                 <p className="notes-path-card__description">{area.description}</p>
                 <div className="notes-path-card__skills" aria-label={`${area.title} practice strands`}>
                   {area.skills.map((skill) => <span key={skill}>{skill}</span>)}
                 </div>
-                <Link href={`/notes/${area.slug}`} className="notes-path-card__open">Open chapter <span>{chapter?.sections.length ?? 0} visual studies</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href={`/notes/${area.slug}`} className="notes-path-card__open">Open chapter <span>{chapter?.sections.length ?? 0} study sections</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
                 <details className="notes-path-card__details">
                   <summary><BookOpen size={14} aria-hidden="true" /> Syllabus, books & tools <ChevronDown size={14} aria-hidden="true" /></summary>
                   <div className="notes-path-card__detail-body">

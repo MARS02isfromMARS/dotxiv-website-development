@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteHeader } from '@/components/site-header'
 import { ConstellationCatalog } from '@/components/constellation-catalog'
+import { getQuizSocialContext } from '@/lib/quiz-context'
 
 export const metadata: Metadata = {
   title: 'Learn the 88 IAU constellations',
@@ -15,12 +16,23 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ConstellationsPage() {
+type ConstellationsPageProps = {
+  searchParams: Promise<{ challenge?: string | string[] }>
+}
+
+export default async function ConstellationsPage({ searchParams }: ConstellationsPageProps) {
+  const [{ challenge }, socialContext] = await Promise.all([searchParams, getQuizSocialContext()])
+  const challengeId = Array.isArray(challenge) ? challenge[0] : challenge
+
   return (
     <>
       <SiteHeader />
       <main className="constellation-page">
-        <ConstellationCatalog />
+        <ConstellationCatalog
+          signedIn={socialContext.signedIn}
+          friends={socialContext.friends}
+          challengeId={challengeId}
+        />
       </main>
     </>
   )

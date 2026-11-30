@@ -1,19 +1,28 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { ConstellationCard } from '@/components/constellation-card'
 import { ConstellationQuiz } from '@/components/constellation-quiz'
 import { constellations, matchesConstellationSearch } from '@/lib/constellations'
+import type { FriendOption } from '@/lib/social-types'
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const availableLetters = new Set(constellations.map((constellation) => constellation.name[0].toLocaleUpperCase('en')))
 const bayerDesignationCount = constellations.reduce((total, constellation) => total + constellation.bayerDesignations.length, 0)
 
-export function ConstellationCatalog() {
+type ConstellationCatalogProps = {
+  signedIn: boolean
+  friends: FriendOption[]
+  challengeId?: string
+}
+
+export function ConstellationCatalog({ signedIn, friends, challengeId }: ConstellationCatalogProps) {
+  const router = useRouter()
   const [query, setQuery] = useState('')
   const [activeLetter, setActiveLetter] = useState('All')
-  const [quizOpen, setQuizOpen] = useState(false)
+  const [quizOpen, setQuizOpen] = useState(Boolean(challengeId))
 
   const filteredConstellations = useMemo(() => {
     return constellations
@@ -141,7 +150,17 @@ export function ConstellationCatalog() {
         </section>
       </div>
 
-      {quizOpen && <ConstellationQuiz onClose={() => setQuizOpen(false)} />}
+      {quizOpen && (
+        <ConstellationQuiz
+          onClose={() => {
+            setQuizOpen(false)
+            if (challengeId) router.replace('/constellations', { scroll: false })
+          }}
+          challengeId={challengeId}
+          signedIn={signedIn}
+          friends={friends}
+        />
+      )}
     </>
   )
 }
