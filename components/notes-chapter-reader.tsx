@@ -114,7 +114,7 @@ export function NotesChapterReader({ chapter, resources }: { chapter: NoteChapte
 
           {chapter.sections.map((section, index) => <section className="chapter-section chapter-lesson" id={section.id} key={section.id}>
             <div className="chapter-section__head"><span className="chapter-kicker">{section.label}</span><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <ScientificDiagram kind={section.figure.kind} title={section.figure.title} caption={section.figure.caption} index={`FIG. ${chapter.number}.${index + 1}`} />
+            {index === 0 && <ScientificDiagram kind={section.figure.kind} title={section.figure.title} caption={section.figure.caption} index={`FIG. ${chapter.number}.${index + 1}`} />}
             <p className="chapter-takeaway"><span>Keep in view</span>{section.takeaway}</p>
           </section>)}
 
