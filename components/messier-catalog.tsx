@@ -59,6 +59,7 @@ export function MessierCatalog({ signedIn, friends, challengeId }: MessierCatalo
               <div className="messier-quick-test__mark" aria-hidden="true"><span>M</span><i /></div>
               <h2>Know the deep sky<br />by its catalogue.</h2>
               <p>Ten clues. Twenty seconds each. One randomised tour through the Messier list.</p>
+              <span className="constellation-quick-test__challenge-note">Finish the test to challenge a friend and compare scores.</span>
               <button
                 className="constellation-quick-test__button"
                 type="button"

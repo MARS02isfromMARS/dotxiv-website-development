@@ -54,6 +54,7 @@ export function ConstellationCatalog({ signedIn, friends, challengeId }: Constel
               <div className="constellation-quick-test__mark" aria-hidden="true"><span /><span /><span /></div>
               <h2>Read the sky<br />under pressure.</h2>
               <p>Ten official charts. Twenty seconds each. No multiple-choice shortcuts.</p>
+              <span className="constellation-quick-test__challenge-note">Finish the test to challenge a friend and compare scores.</span>
               <button
                 className="constellation-quick-test__button"
                 type="button"

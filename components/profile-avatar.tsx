@@ -18,9 +18,12 @@ export function ProfileAvatar({ name, image, className = '', decorative = false,
     .toLocaleUpperCase('en') || 'DX'
   const accessibleLabel = decorative ? undefined : `Profile picture of ${name}`
   const sharedClassName = `profile-avatar ${className}`.trim()
+  const imageSrc = image?.startsWith('profiles/')
+    ? `/api/account/profile?pathname=${encodeURIComponent(image)}`
+    : image
 
-  return image ? (
-    <img className={sharedClassName} src={image} alt={decorative ? '' : accessibleLabel ?? ''} />
+  return imageSrc ? (
+    <img className={sharedClassName} src={imageSrc} alt={decorative ? '' : accessibleLabel ?? ''} loading="lazy" decoding="async" />
   ) : (
     <span className={sharedClassName} role={decorative ? undefined : 'img'} aria-label={accessibleLabel} aria-hidden={decorative || undefined}>
       {initials}
