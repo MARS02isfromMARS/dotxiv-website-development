@@ -38,8 +38,8 @@ export function QuizChallenge({ quizType, score, totalQuestions, signedIn, frien
     <section className="quiz-challenge" aria-labelledby={`challenge-title-${quizType}`}>
       <div className="quiz-challenge__copy">
         <p className="account-eyebrow">FIELD TEST · {quizType === 'constellation' ? '01' : '02'}</p>
-        <h2 id={`challenge-title-${quizType}`}>Make it a friendly challenge.</h2>
-        <p>Invite someone to take the same test and compare scores.</p>
+          <h2 id={`challenge-title-${quizType}`}>Challenge a friend to this test.</h2>
+          <p>Send your score to a friend, then compare results when they finish the same test.</p>
       </div>
 
       {!signedIn ? (

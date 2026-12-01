@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Check, UserPlus } from 'lucide-react'
@@ -8,7 +8,6 @@ import {
   respondToFriendRequest,
   respondToQuizInvitation,
   sendFriendRequest,
-  updateProfile,
 } from '@/app/actions/social'
 import { ProfileAvatar } from '@/components/profile-avatar'
 import type { FriendOption, FriendRequestCard, QuizInvitationCard, SentQuizInvitationCard } from '@/lib/social-types'
@@ -32,7 +31,9 @@ export function AccountDashboard({
 }: AccountDashboardProps) {
   const router = useRouter()
   const [name, setName] = useState(profile.name)
-  const [imageUrl, setImageUrl] = useState(profile.image ?? '')
+  const [photoFile, setPhotoFile] = useState<File | null>(null)
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const [removePhoto, setRemovePhoto] = useState(false)
   const [emailToAdd, setEmailToAdd] = useState('')
   const [profileMessage, setProfileMessage] = useState('')
   const [friendMessage, setFriendMessage] = useState('')
@@ -41,19 +42,61 @@ export function AccountDashboard({
   const [pendingChallengeId, setPendingChallengeId] = useState('')
   const [pageMessage, setPageMessage] = useState('')
 
+  useEffect(() => {
+    if (!photoFile) {
+      setPhotoPreview(null)
+      return
+    }
+
+    const preview = URL.createObjectURL(photoFile)
+    setPhotoPreview(preview)
+    return () => URL.revokeObjectURL(preview)
+  }, [photoFile])
+
   async function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setPendingForm('profile')
     setProfileMessage('')
     try {
-      const result = await updateProfile(name, imageUrl)
+      const formData = new FormData()
+      formData.set('name', name)
+      formData.set('removePhoto', String(removePhoto))
+      if (photoFile) formData.set('photo', photoFile)
+
+      const response = await fetch('/api/account/profile', { method: 'POST', body: formData })
+      const result = await response.json() as { success: boolean; message: string }
       setProfileMessage(result.message)
-      if (result.success) window.location.reload()
+      if (response.ok && result.success) window.location.reload()
     } catch {
       setProfileMessage('We could not save your profile. Please try again.')
     } finally {
       setPendingForm(null)
     }
+  }
+
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    if (file.size > 4 * 1024 * 1024) {
+      setProfileMessage('Choose an image that is 4 MB or smaller.')
+      return
+    }
+
+    setPhotoFile(file)
+    setRemovePhoto(false)
+    setProfileMessage('')
+  }
+
+  function handlePhotoRemoval() {
+    if (photoFile) {
+      setPhotoFile(null)
+      setRemovePhoto(false)
+    } else {
+      setRemovePhoto((current) => !current)
+    }
+    setProfileMessage('')
   }
 
   async function handleFriendSubmit(event: FormEvent<HTMLFormElement>) {
@@ -129,7 +172,7 @@ export function AccountDashboard({
               <p className="account-eyebrow">01 · PERSONAL DETAILS</p>
               <h2 id="profile-panel-title">Your profile</h2>
             </div>
-            <ProfileAvatar name={name || profile.name} image={imageUrl || null} />
+            <ProfileAvatar name={name || profile.name} image={photoPreview ?? (removePhoto ? null : profile.image)} />
           </div>
           <p className="account-panel__lede">Your name and picture appear to people you connect with.</p>
           <form className="account-form" onSubmit={handleProfileSubmit}>
@@ -137,19 +180,26 @@ export function AccountDashboard({
               <span>Display name</span>
               <input value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={60} required />
             </label>
-            <label className="account-field">
-              <span>Profile picture URL</span>
-              <input
-                type="url"
-                inputMode="url"
-                value={imageUrl}
-                onChange={(event) => setImageUrl(event.target.value)}
-                maxLength={2048}
-                placeholder="https://…"
-                aria-describedby="profile-image-help"
-              />
-              <small id="profile-image-help">Use a direct HTTPS image link. Clear the field to use your initials.</small>
-            </label>
+            <div className="account-field">
+              <span>Profile picture</span>
+              <div className="account-photo-picker">
+                <input
+                  className="sr-only"
+                  id="profile-photo"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handlePhotoChange}
+                  aria-describedby="profile-image-help"
+                />
+                <label className="account-button account-button--secondary" htmlFor="profile-photo">Select from gallery</label>
+                {(profile.image || photoFile) && (
+                  <button className="account-photo-picker__remove" type="button" onClick={handlePhotoRemoval}>
+                    {photoFile ? 'Clear selection' : removePhoto ? 'Keep current photo' : 'Remove photo'}
+                  </button>
+                )}
+              </div>
+              <small id="profile-image-help">Choose a JPG, PNG, or WebP image up to 4 MB.</small>
+            </div>
             <div className="account-field">
               <span>Email</span>
               <input value={profile.email} readOnly aria-label="Account email, read only" />

@@ -17,35 +17,6 @@ function isId(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0 && value.length <= 128
 }
 
-export async function updateProfile(nameValue: unknown, imageValue: unknown) {
-  const userId = await getUserId()
-  const name = typeof nameValue === 'string' ? nameValue.trim() : ''
-  const imageUrl = typeof imageValue === 'string' ? imageValue.trim() : ''
-
-  if (name.length < 2 || name.length > 60) {
-    return { success: false, message: 'Use a name between 2 and 60 characters.' }
-  }
-
-  let image: string | null = null
-  if (imageUrl) {
-    if (imageUrl.length > 2048) {
-      return { success: false, message: 'The profile picture URL is too long.' }
-    }
-    try {
-      const parsed = new URL(imageUrl)
-      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error('Invalid image URL')
-      image = parsed.toString()
-    } catch {
-      return { success: false, message: 'Enter a valid HTTPS image URL, or leave it blank.' }
-    }
-  }
-
-  await db.update(user).set({ name, image, updatedAt: new Date() }).where(eq(user.id, userId))
-  revalidatePath('/account')
-  revalidatePath('/')
-  return { success: true, message: 'Your profile has been saved.' }
-}
-
 export async function sendFriendRequest(emailValue: unknown) {
   const userId = await getUserId()
   const email = typeof emailValue === 'string' ? emailValue.trim().toLocaleLowerCase('en') : ''
