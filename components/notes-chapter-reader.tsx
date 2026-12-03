@@ -5,18 +5,23 @@ import type { NoteChapter } from '@/data/note-chapters'
 import { ScientificDiagram } from '@/components/notes-diagram'
 import { CompareVisual, CommonMistake, ConceptBreakdown, EquationExplainer, QuickInsight } from '@/components/notes-learning'
 import { CoordinateVisualizer, OrbitVisualizer, SpectrumVisualizer } from '@/components/notes-visualizers'
+import { ExpansionVisualizer, HRVisualizer } from '@/components/notes-extra-visualizers'
+import { NotesReadingProgress } from '@/components/notes-reading-progress'
+import { ChapterPractice, ChapterPrerequisites } from '@/components/notes-practice'
+import { studyExercises } from '@/data/notes-practice'
 
 const chapterTrail = ['positional-astronomy', 'observational-astronomy', 'photometry-instrumentation', 'celestial-mechanics', 'solar-system-astronomy', 'stellar-astronomy', 'galactic-astronomy', 'cosmology']
 
 function InteractiveLab({ chapter }: { chapter: NoteChapter }) {
   if (!chapter.interactive) return null
-  const Visualizer = chapter.interactive === 'orbit' ? OrbitVisualizer : chapter.interactive === 'spectrum' ? SpectrumVisualizer : CoordinateVisualizer
+  const Visualizer = chapter.interactive === 'orbit' ? OrbitVisualizer : chapter.interactive === 'spectrum' ? SpectrumVisualizer : chapter.interactive === 'expansion' ? ExpansionVisualizer : CoordinateVisualizer
   const icon = chapter.interactive === 'orbit' ? <Compass size={17} aria-hidden="true" /> : chapter.interactive === 'spectrum' ? <FlaskConical size={17} aria-hidden="true" /> : <Telescope size={17} aria-hidden="true" />
 
   return (
     <section className="chapter-section chapter-lab" id="interactive-lab">
       <div className="chapter-section__head"><span className="chapter-kicker">A small scientific instrument</span><h2>{chapter.interactiveTitle}</h2><p>{chapter.interactiveDescription}</p></div>
       <div className="chapter-lab__panel"><div className="chapter-lab__label">{icon}<span>Interactive explorer</span><span className="chapter-lab__live">LIVE MODEL</span></div><Visualizer /></div>
+      {chapter.slug === 'stellar-astronomy' && <div className="chapter-lab__panel"><div className="chapter-lab__label"><Telescope size={17} aria-hidden="true" /><span>H–R diagram explorer</span><span className="chapter-lab__live">LIVE MODEL</span></div><HRVisualizer /></div>}
     </section>
   )
 }
@@ -59,7 +64,7 @@ function ChapterSummary({ title, points }: { title: string; points: string[] }) 
 function ResourceShelf({ resources, title }: { resources: NoteResource[]; title: string }) {
   if (!resources.length) return null
   return (
-    <section className="chapter-resources" aria-label={`${title} resources`}>
+    <section className="chapter-resources" id="original-handouts" aria-label={`${title} resources`}>
       <div className="chapter-resources__heading"><span className="chapter-kicker">Keep studying</span><h2>Original handouts</h2><p>These existing DotXiv resources remain available alongside the visual chapter.</p></div>
       <div className="chapter-resources__grid">
         {resources.map((resource) => <article className="chapter-resource" key={resource.title}>
@@ -97,24 +102,27 @@ export function NotesChapterReader({ chapter, resources }: { chapter: NoteChapte
 
       <div className="chapter-layout">
         <aside className="chapter-rail">
+          <NotesReadingProgress />
           <nav aria-label="Chapter contents"><span className="chapter-kicker">In this chapter</span>
             <a href="#learning-objectives">Learning objectives</a>
+            {studyExercises[chapter.slug] && <a href="#prerequisites">Prerequisites</a>}
             <a href="#visual-breakdown">The visual model</a>
             {chapter.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.label}</a>)}
-            <a href="#equations">Equations</a><a href="#compare-models">Compare the models</a>
+            <a href="#equations">Equations</a>{studyExercises[chapter.slug] && <><a href="#derivation">Derivation</a><a href="#worked-examples">Worked examples</a></>}<a href="#compare-models">Compare the models</a>
             {chapter.interactive && <a href="#interactive-lab">Interactive explorer</a>}
             <a href="#real-example">Astronomical example</a><a href="#olympiad-insight">Olympiad insight</a><a href="#chapter-summary">Chapter summary</a><a href="#references">Further reading</a>
           </nav>
         </aside>
 
         <article className="chapter-content">
+          {studyExercises[chapter.slug] && <ChapterPrerequisites prerequisites={studyExercises[chapter.slug].prerequisites} />}
           <section className="chapter-section" id="visual-breakdown">
             <ConceptBreakdown steps={chapter.steps} />
           </section>
 
           {chapter.sections.map((section, index) => <section className="chapter-section chapter-lesson" id={section.id} key={section.id}>
             <div className="chapter-section__head"><span className="chapter-kicker">{section.label}</span><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            {index === 0 && <ScientificDiagram kind={section.figure.kind} title={section.figure.title} caption={section.figure.caption} index={`FIG. ${chapter.number}.${index + 1}`} />}
+            <ScientificDiagram kind={section.figure.kind} title={section.figure.title} caption={section.figure.caption} index={`FIG. ${chapter.number}.${index + 1}`} />
             <p className="chapter-takeaway"><span>Keep in view</span>{section.takeaway}</p>
           </section>)}
 
@@ -122,6 +130,8 @@ export function NotesChapterReader({ chapter, resources }: { chapter: NoteChapte
             <div className="chapter-section__head"><span className="chapter-kicker">Mathematical relationships</span><h2>Equations with physical meaning</h2><p>Track units and assumptions as carefully as the symbols. Each relationship below names its variables and the regime in which it applies.</p></div>
             <div className="equation-grid">{chapter.equations.map((equation) => <EquationExplainer key={equation.title} {...equation} />)}</div>
           </section>
+
+          {studyExercises[chapter.slug] && <ChapterPractice study={studyExercises[chapter.slug]} />}
 
           <section className="chapter-section" id="compare-models">
             <CompareVisual {...chapter.comparison} />

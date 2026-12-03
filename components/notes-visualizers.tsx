@@ -95,7 +95,7 @@ export function SpectrumVisualizer() {
         <div><span>Wien peak</span><strong>λmax ≈ {Math.round(peakNm)} nm</strong></div>
         <div><span>Visible band</span><strong>≈ 400–700 nm</strong></div>
       </div>
-      <p className="visualizer-note">Planck’s law is evaluated over 350–900 nm. Curves are normalized independently; height does not represent total luminosity.</p>
+      <p className="visualizer-note">Planck’s law is evaluated over 200–1600 nm. Curves are normalized independently; height does not represent total luminosity.</p>
     </div>
   )
 }
