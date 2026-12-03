@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, BookOpen, ChartNoAxesColumn, ChevronDown, Layers3, Telescope } from 'lucide-react'
 import { noteChapters } from '@/data/note-chapters'
 import { ScientificDiagram } from '@/components/notes-diagram'
+import { NotesSearch } from '@/components/notes-search'
 
 type SyllabusArea = {
   title: string
@@ -56,6 +57,8 @@ export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
           <ScientificDiagram kind="orbit" title="One orbit, several conserved quantities" caption="The same ellipse can be read through shape, speed, energy, and angular momentum." index="FIELD PLATE 01" size="hero" />
         </div>
       </header>
+
+      <NotesSearch />
 
       <section className="notes-library__prep" aria-labelledby="ioaa-prep-title">
         <div className="notes-library__section-heading">

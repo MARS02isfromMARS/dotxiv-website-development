@@ -1,6 +1,6 @@
 import type { DiagramKind } from '@/components/notes-illustrations'
 
-export type InteractiveKind = 'orbit' | 'spectrum' | 'coordinates' | null
+export type InteractiveKind = 'orbit' | 'spectrum' | 'coordinates' | 'expansion' | null
 
 export type ChapterFigure = {
   kind: DiagramKind
@@ -122,7 +122,7 @@ export const noteChapters: Record<string, NoteChapter> = {
     ],
     equations: [
       {
-        title: 'Hour angle from local sidereal time', latex: 'H = \mathrm{LST} - \alpha',
+        title: 'Hour angle from local sidereal time', latex: 'H = \\mathrm{LST} - \\alpha',
         variables: [
           { symbol: 'H', meaning: 'hour angle, positive westward from the meridian' },
           { symbol: 'LST', meaning: 'local sidereal time' },
@@ -875,9 +875,9 @@ export const noteChapters: Record<string, NoteChapter> = {
       left: { label: 'Comoving distance', title: 'Where is the object on the expanding grid?', body: 'It factors out the overall expansion. For ideal comoving objects it remains constant while the universe expands.', accent: 'blue' },
       right: { label: 'Proper distance', title: 'How far apart are they now?', body: 'At a chosen cosmic time, proper distance scales with the scale factor: Dproper = a(t) χ.', accent: 'amber' },
     },
-    interactive: null,
-    interactiveTitle: 'Track the evidence across cosmic time',
-    interactiveDescription: 'Use the chapter figures to compare spectral shifts, the CMB epoch, and the calibration ladder. Each diagram states the assumptions needed to interpret it.',
+    interactive: 'expansion',
+    interactiveTitle: 'Explore scale factor and redshift',
+    interactiveDescription: 'Change the scale factor at emission and see how ideal comoving separations and a spectral line relate to cosmological redshift.',
     example: { title: 'A redshift you can calculate', body: 'Suppose a known spectral line was emitted at 500 nm and is observed at 1,000 nm. Then z = (1,000 − 500) / 500 = 1. In the standard expansion picture, 1 + z = a₀/aₑ, so the scale factor has doubled since the light was emitted.', result: 'This tells us how much the universe expanded, not a unique distance by itself. Distance and lookback time also depend on the expansion history.' },
     insight: 'A cosmological redshift is not a speedometer reading for a distant galaxy. At sufficiently large distances, recession in the expanding metric is not ordinary motion through static space.',
     misconception: 'The Big Bang was not an explosion from one point into pre-existing empty space. In the standard model, the early hot dense state was everywhere in the observable region.',
