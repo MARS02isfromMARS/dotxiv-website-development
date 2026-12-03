@@ -2067,9 +2067,6 @@ button,input { font:inherit; }
 .notes-search__results a:hover,.notes-search__results a:focus-visible { border-color: var(--violet); }
 .notes-search__results a span { color: var(--muted); font-size: 12px; }
 .notes-search__results a strong { font-size: 14px; }
-.notes-progress { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 12px; }
-.notes-progress > div { display: flex; justify-content: space-between; gap: 10px; }
-.notes-progress progress { width: 100%; height: 4px; accent-color: var(--violet); }
 .study-prerequisites h2 { margin: 10px 0; font-size: 25px; }
 .study-prerequisites ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .study-prerequisites li { padding: 8px 11px; border: 1px solid var(--line); color: var(--paper); font-size: 13px; }
@@ -2096,13 +2093,9 @@ button,input { font:inherit; }
 @media (max-width: 650px) {
   .notes-search { margin-top: 42px; }
   .notes-search__results ul { grid-template-columns: 1fr; }
-  .notes-progress { padding: 2px 0 5px; }
-  .notes-progress > div { font-size: 11px; }
+
   .chapter-hero__lede { font-size: 14px; }
   .chapter-rail nav a { font-size: 12px; }
   .equation-explainer__variables dd,.equation-explainer__note,.visualizer-note { font-size: 13px; }
   .chapter-section,.chapter-objectives,.chapter-summary,.chapter-reading-list,.chapter-resources { scroll-margin-top: 180px; }
 }
-.notes-progress progress::-webkit-progress-bar { background: var(--line); }
-.notes-progress progress::-webkit-progress-value { background: var(--violet); }
-.notes-progress progress::-moz-progress-bar { background: var(--violet); }

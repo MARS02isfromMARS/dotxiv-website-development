@@ -6,7 +6,6 @@ import { ScientificDiagram } from '@/components/notes-diagram'
 import { CompareVisual, CommonMistake, ConceptBreakdown, EquationExplainer, QuickInsight } from '@/components/notes-learning'
 import { CoordinateVisualizer, OrbitVisualizer, SpectrumVisualizer } from '@/components/notes-visualizers'
 import { ExpansionVisualizer, HRVisualizer } from '@/components/notes-extra-visualizers'
-import { NotesReadingProgress } from '@/components/notes-reading-progress'
 import { ChapterPractice, ChapterPrerequisites } from '@/components/notes-practice'
 import { studyExercises } from '@/data/notes-practice'
 
@@ -102,7 +101,6 @@ export function NotesChapterReader({ chapter, resources }: { chapter: NoteChapte
 
       <div className="chapter-layout">
         <aside className="chapter-rail">
-          <NotesReadingProgress />
           <nav aria-label="Chapter contents"><span className="chapter-kicker">In this chapter</span>
             <a href="#learning-objectives">Learning objectives</a>
             {studyExercises[chapter.slug] && <a href="#prerequisites">Prerequisites</a>}
