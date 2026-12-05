@@ -86,7 +86,7 @@ export default function Page() {
       </div>
       
       <SiteHeader />
-      <main>
+      <main className="home-page">
 
       <section className="hero page-pad">
         <div className="hero-copy">
@@ -111,12 +111,14 @@ export default function Page() {
           </a>
         </div>
         <figure className="hero-media">
+          <div className="hero-media__top"><span>THE SOLAR SYSTEM</span><span>FIELD VIEW / SATURN</span></div>
           <img
             src="/images/saturn-cassini.jpg"
             alt="Saturn and its rings in natural color, mosaicked from Cassini images"
             width={1280}
             height={654}
           />
+          <figcaption><span>Saturn, in natural colour</span><span>As seen by Cassini</span></figcaption>
         </figure>
       </section>
 
@@ -144,12 +146,10 @@ export default function Page() {
               <div className="category-bg-image" style={{ backgroundImage: `url(${category.image})` }} />
               <div className="category-bg-overlay" />
 
-              <div className="category-icon">
-                <IconComponent size={17} />
-              </div>
+              <div className="category-card__top"><span>{category.label} / STUDY PATH</span><IconComponent size={18} aria-hidden="true" /></div>
               <h3>{category.title}</h3>
               <p>{category.text}</p>
-              <span className="category-link">Click to explore ↗</span>
+              <span className="category-link">Explore topic <ArrowUpRight size={14} aria-hidden="true" /></span>
             </Link>
           );
         })}
@@ -246,6 +246,7 @@ export default function Page() {
               <span>Connect</span>
               <Link href="#community">Community</Link>
               <Link href="#contact">Contact</Link>
+              <Link href="/terms">Terms &amp; copyright</Link>
             </div>
           </div>
         </div>
