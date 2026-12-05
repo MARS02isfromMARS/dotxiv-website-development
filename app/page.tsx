@@ -86,7 +86,7 @@ export default function Page() {
       </div>
       
       <SiteHeader />
-      <main>
+      <main className="home-page">
 
       <section className="hero page-pad">
         <div className="hero-copy">
@@ -144,12 +144,10 @@ export default function Page() {
               <div className="category-bg-image" style={{ backgroundImage: `url(${category.image})` }} />
               <div className="category-bg-overlay" />
 
-              <div className="category-icon">
-                <IconComponent size={17} />
-              </div>
+              <div className="category-card__top"><span>{category.label} / STUDY PATH</span><IconComponent size={18} aria-hidden="true" /></div>
               <h3>{category.title}</h3>
               <p>{category.text}</p>
-              <span className="category-link">Click to explore ↗</span>
+              <span className="category-link">Explore topic <ArrowUpRight size={14} aria-hidden="true" /></span>
             </Link>
           );
         })}
@@ -246,9 +244,14 @@ export default function Page() {
               <span>Connect</span>
               <Link href="#community">Community</Link>
               <Link href="#contact">Contact</Link>
+              <Link href="/terms">Terms and conditions</Link>
             </div>
           </div>
         </div>
+        <Link href="/terms" className="footer-terms">
+          <span><span className="footer-terms__label">Site information</span><strong>Terms and conditions</strong><span className="footer-terms__description">Read our terms of use and copyright information.</span></span>
+          <ArrowUpRight size={25} aria-hidden="true" />
+        </Link>
         <div className="footer-bottom">
           <span>© 2027 DotXiv</span>
           <span>Written and maintained by <Link href="https://thedotastro.netlify.app" className="hover:underline"><strong>The Dot</strong></Link></span>

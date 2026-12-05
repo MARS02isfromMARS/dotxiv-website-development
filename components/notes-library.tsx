@@ -16,6 +16,57 @@ type SyllabusArea = {
   skills: string[]
 }
 
+const chapterImages: Record<string, { src: string; alt: string; caption: string; source: string }> = {
+  'positional-astronomy': {
+    src: 'https://images-assets.nasa.gov/image/54054828189_08b2de91bc_o/54054828189_08b2de91bc_o~medium.jpg',
+    alt: 'Star trails above Earth’s atmosphere',
+    caption: 'Star trails above Earth',
+    source: '54054828189_08b2de91bc_o',
+  },
+  'observational-astronomy': {
+    src: 'https://images-assets.nasa.gov/image/s31-10-019/s31-10-019~medium.jpg',
+    alt: 'The Hubble Space Telescope held by the space shuttle’s robotic arm',
+    caption: 'The Hubble Space Telescope',
+    source: 's31-10-019',
+  },
+  'photometry-instrumentation': {
+    src: 'https://images-assets.nasa.gov/image/s82e5317/s82e5317~medium.jpg',
+    alt: 'Astronauts servicing the Hubble Space Telescope',
+    caption: 'Servicing Hubble’s instruments',
+    source: 's82e5317',
+  },
+  'celestial-mechanics': {
+    src: 'https://images-assets.nasa.gov/image/S92-52043/S92-52043~medium.jpg',
+    alt: 'Earth and the Moon seen from the Galileo spacecraft',
+    caption: 'Earth and its orbiting Moon',
+    source: 'S92-52043',
+  },
+  'solar-system-astronomy': {
+    src: 'https://images-assets.nasa.gov/image/PIA10969/PIA10969~medium.jpg',
+    alt: 'Illustrated montage of the eight planets in our Solar System',
+    caption: 'The eight planets · illustration',
+    source: 'PIA10969',
+  },
+  'stellar-astronomy': {
+    src: 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001916/GSFC_20171208_Archive_e001916~medium.jpg',
+    alt: 'Hot structures on the surface of the Sun',
+    caption: 'Our nearest star, the Sun',
+    source: 'GSFC_20171208_Archive_e001916',
+  },
+  'galactic-astronomy': {
+    src: 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000158/GSFC_20171208_Archive_e000158~medium.jpg',
+    alt: 'A spiral galaxy photographed by the Hubble Space Telescope',
+    caption: 'A spiral galaxy · Hubble',
+    source: 'GSFC_20171208_Archive_e000158',
+  },
+  cosmology: {
+    src: 'https://images-assets.nasa.gov/image/PIA18916/PIA18916~small.jpg',
+    alt: 'Map showing the polarization of the cosmic microwave background',
+    caption: 'Cosmic microwave background',
+    source: 'PIA18916',
+  },
+}
+
 const preparationPillars = [
   {
     number: '01',
@@ -92,6 +143,10 @@ export function NotesLibrary({ syllabus }: { syllabus: SyllabusArea[] }) {
             return (
               <article className="notes-path-card" id={area.slug} key={area.slug}>
                 <div className="notes-path-card__top"><span>{chapter?.number ?? area.number}</span><span><Layers3 size={14} aria-hidden="true" /> Study chapter</span></div>
+                {chapterImages[area.slug] && <figure className="notes-path-card__image">
+                  <img src={chapterImages[area.slug].src} alt={chapterImages[area.slug].alt} loading="lazy" />
+                  <figcaption><span>{chapterImages[area.slug].caption}</span><a href={`https://images.nasa.gov/details/${chapterImages[area.slug].source}`} target="_blank" rel="noopener noreferrer">NASA image library <span className="sr-only">(opens in a new tab)</span><ArrowUpRight size={12} aria-hidden="true" /></a></figcaption>
+                </figure>}
                 <h3><Link href={`/notes/${area.slug}`}>{area.title}<ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
                 <p className="notes-path-card__lede">{chapter?.subtitle ?? area.description}</p>
                 <p className="notes-path-card__description">{area.description}</p>
