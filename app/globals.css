@@ -1802,6 +1802,10 @@ button,input { font:inherit; }
 .notes-path-card { min-width: 0; padding: 25px 25px 18px; border: 1px solid var(--line); background: #100f13; scroll-margin-top: 100px; }
 .notes-path-card__top { display: flex; justify-content: space-between; gap: 12px; color: #8b8492; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .notes-path-card__top > span:last-child { display: flex; align-items: center; gap: 6px; color: #a999c4; }
+.notes-path-card__image { margin: 20px 0 0; }
+.notes-path-card__image img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--ink); }
+.notes-path-card__image figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.notes-path-card__image figcaption a { display: inline-flex; align-items: center; gap: 3px; color: var(--paper); text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 3px; }
 .notes-path-card h3 { margin: 28px 0 8px; font-size: clamp(21px, 2.3vw, 29px); letter-spacing: -.055em; }
 .notes-path-card h3 a { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .notes-path-card h3 svg { flex: none; color: var(--violet); transition: transform .2s ease; }
