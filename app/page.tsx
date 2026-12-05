@@ -111,14 +111,12 @@ export default function Page() {
           </a>
         </div>
         <figure className="hero-media">
-          <div className="hero-media__top"><span>THE SOLAR SYSTEM</span><span>FIELD VIEW / SATURN</span></div>
           <img
             src="/images/saturn-cassini.jpg"
             alt="Saturn and its rings in natural color, mosaicked from Cassini images"
             width={1280}
             height={654}
           />
-          <figcaption><span>Saturn, in natural colour</span><span>As seen by Cassini</span></figcaption>
         </figure>
       </section>
 

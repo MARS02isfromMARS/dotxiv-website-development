@@ -2107,12 +2107,6 @@ button,input { font:inherit; }
 .home-page .hero-actions { max-width: 600px; gap: 8px; }
 .home-page .button { min-height: 46px; }
 .home-page .button-quiet:hover,.home-page .button-quiet:focus-visible { border-color: var(--violet); }
-.home-page .hero-media { width: min(43vw, 600px); padding: 20px; border: 1px solid var(--line); background: #0d0c10; }
-.home-page .hero-media__top,.home-page .hero-media figcaption { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-.home-page .hero-media__top span:last-child { color: var(--violet); }
-.home-page .hero-media img { margin: 30px 0; border-radius: 0; }
-.home-page .hero-media figcaption { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.4; }
-.home-page .hero-media figcaption span:first-child { color: var(--paper); }
 .home-page .stats-strip { padding-top: 28px; padding-bottom: 28px; }
 .home-page .section-heading { gap: 32px; }
 .home-page .section-heading .text-link { padding-bottom: 7px; border-bottom: 1px solid var(--violet); }
@@ -2153,8 +2147,6 @@ button,input { font:inherit; }
 @media (max-width: 800px) {
   .home-page .hero { padding-top: 56px; padding-bottom: 55px; }
   .home-page .hero h1 { font-size: clamp(43px, 11vw, 66px); }
-  .home-page .hero-media { width: 100%; margin-top: 45px; padding: 16px; }
-  .home-page .hero-media img { margin: 22px 0; }
   .home-page .notes-section,.home-page .community-section { padding-top: 85px; padding-bottom: 85px; }
   .home-page .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-page .category-card { min-height: 260px; padding: 18px; }
