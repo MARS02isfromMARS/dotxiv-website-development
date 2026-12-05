@@ -244,10 +244,14 @@ export default function Page() {
               <span>Connect</span>
               <Link href="#community">Community</Link>
               <Link href="#contact">Contact</Link>
-              <Link href="/terms">Terms &amp; copyright</Link>
+              <Link href="/terms">Terms and conditions</Link>
             </div>
           </div>
         </div>
+        <Link href="/terms" className="footer-terms">
+          <span><span className="footer-terms__label">Site information</span><strong>Terms and conditions</strong><span className="footer-terms__description">Read our terms of use and copyright information.</span></span>
+          <ArrowUpRight size={25} aria-hidden="true" />
+        </Link>
         <div className="footer-bottom">
           <span>© 2027 DotXiv</span>
           <span>Written and maintained by <Link href="https://thedotastro.netlify.app" className="hover:underline"><strong>The Dot</strong></Link></span>

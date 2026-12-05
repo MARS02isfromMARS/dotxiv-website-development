@@ -2129,6 +2129,13 @@ button,input { font:inherit; }
 .home-page .why-grid p { font-size: 14px; }
 .home-page .community-card { border: 1px solid #4a3d5b; }
 .home-page .footer-links a:hover,.home-page .footer-links a:focus-visible { color: var(--paper); }
+.footer-terms { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 46px; padding: 26px 0; border-top: 1px solid var(--line); color: var(--paper); }
+.footer-terms > span { display: flex; flex-direction: column; gap: 7px; }
+.footer-terms__label { color: var(--violet); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.footer-terms strong { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.05em; }
+.footer-terms__description { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.footer-terms > svg { flex: none; color: var(--violet); }
+.footer-terms:hover strong,.footer-terms:focus-visible strong { text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 5px; }
 
 .legal-page { max-width: 1100px; margin: 0 auto; padding-top: 52px; padding-bottom: 70px; }
 .legal-back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
@@ -2137,7 +2144,13 @@ button,input { font:inherit; }
 .legal-heading h1 { margin: 20px 0; font-size: clamp(48px, 7vw, 78px); line-height: 1; letter-spacing: -.065em; }
 .legal-heading h1 em { color: #8d7f9e; font-family: Georgia, serif; font-weight: 400; }
 .legal-heading > p:last-child { max-width: 620px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.legal-contents { max-width: 760px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.legal-contents h2 { margin: 0 0 16px; color: var(--paper); font-size: 16px; }
+.legal-contents nav { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.legal-contents a { color: var(--muted); font-size: 14px; line-height: 1.5; text-decoration: underline; text-decoration-color: var(--violet); text-underline-offset: 4px; }
+.legal-contents a:hover,.legal-contents a:focus-visible { color: var(--paper); }
 .legal-content { max-width: 760px; }
+.legal-content section { scroll-margin-top: 100px; }
 .legal-content section { padding: 30px 0; border-bottom: 1px solid var(--line); }
 .legal-content h2 { margin: 0 0 14px; font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
 .legal-content p { color: var(--muted); font-size: 15px; line-height: 1.75; }

@@ -54,6 +54,7 @@ export function SiteHeader() {
         <Link href="/#community">Community</Link>
         <Link href="/#contact">Contact</Link>
         <Link href="/resources">More resources</Link>
+        <Link href="/terms">Terms</Link>
         <Link className="nav-search" href="/notes" aria-label="Search notes"><Search size={18} /></Link>
       </nav>
 
@@ -114,6 +115,7 @@ export function SiteHeader() {
           <Link href="/#community" onClick={closeMenu}>Community</Link>
           <Link href="/#contact" onClick={closeMenu}>Contact</Link>
           <Link href="/resources" onClick={closeMenu}>More resources</Link>
+          <Link href="/terms" onClick={closeMenu}>Terms and conditions</Link>
           {session?.user ? (
             <Link href="/account" onClick={closeMenu}>Your profile &amp; friends</Link>
           ) : (
