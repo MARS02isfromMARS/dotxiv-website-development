@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, BookOpen, Library } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
+import { noteCollections, noteSections } from '@/data/notes'
 
 const textbooks = [
   { title: 'Fundamental Astronomy', authors: 'H. Karttunen, P. Kröger, H. Oja, M. Poutanen & K. J. Donner', cover: '/textbook-covers/FundamentalAstronomycover.jpg', pdf: 'https://drive.google.com/file/d/1jAAtkF0YCrT3Fm9B4I2kxez393olF_iy/view?usp=drivesdk' },
@@ -17,14 +18,6 @@ const textbooks = [
   { title: 'The Physical Universe: An Introduction to Astronomy', authors: 'Frank H. Shu', cover: '/textbook-covers/shu-physical-universe.jpg', pdf: 'https://drive.google.com/file/d/1zdN3pwRzSjEIq2ox3ZKyEjppTa9GsNrV/view?usp=drivesdk' },
 ]
 
-const areas = [
-  { title: 'Stellar Astronomy', slug: 'stellar-astronomy', description: 'Explore how stars form, shine, evolve, and end as white dwarfs, neutron stars, or black holes.' },
-  { title: 'Cosmology', slug: 'cosmology', description: 'Study the origin, expansion, contents, geometry, and ultimate fate of the universe.' },
-  { title: 'Celestial Mechanics', slug: 'celestial-mechanics', description: 'Build an understanding of orbits, gravity, perturbations, tides, and dynamical systems.' },
-  { title: 'Galactic Astronomy', slug: 'galactic-astronomy', description: 'Learn how galaxies form, grow, rotate, interact, and organize the large-scale universe.' },
-  { title: 'Observational Astronomy', slug: 'observational-astronomy', description: 'Develop practical skills in sky navigation, coordinates, photometry, spectroscopy, and observation.' },
-]
-
 export default function LibraryPage() {
   return (
     <>
@@ -33,21 +26,32 @@ export default function LibraryPage() {
       <Link className="back-link" href="/"><ArrowLeft size={14} /> Back home</Link>
       <header className="notes-page-heading">
         <p className="eyebrow"><span className="eyebrow-dot" />The DotXiv library</p>
-        <h1>Choose a <em>field.</em></h1>
-        <p>A structured map of the subjects covered by DotXiv. Pick a domain to see its study guide, reading path, visual tools, and notes.</p>
+        <h1>The reading <em>room.</em></h1>
+        <p>Explore the library&apos;s collection of astronomy and astrophysics PDF resources.</p>
       </header>
-      <section className="notes-page-grid" aria-label="Astronomy library subjects">
-        {areas.map((area, index) => (
-          <Link className="notes-page-card" href={`/notes/${area.slug}`} key={area.slug}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <h2>{area.title}</h2>
-            <p>{area.description}</p>
-            <strong><BookOpen size={14} /> View study path <ArrowUpRight size={14} /></strong>
-          </Link>
-        ))}
+
+      <section className="library-handouts" aria-labelledby="handouts-heading">
+        <div className="textbook-heading">
+          <p className="eyebrow"><span className="eyebrow-dot" />From DotXiv</p>
+          <h2 id="handouts-heading">Original <em>handouts.</em></h2>
+          <p>Choose a subject to find its original astronomy handouts in English and Bangla.</p>
+        </div>
+        <div className="notes-page-grid">
+          {noteSections.map((section) => {
+            const count = noteCollections[section.slug]?.resources.length ?? 0
+            return (
+              <Link className="notes-page-card" href={`/library/${section.slug}`} key={section.slug}>
+                <BookOpen size={22} aria-hidden="true" />
+                <h3>{section.title}</h3>
+                <p>{count === 0 ? 'No handouts yet' : `${count} ${count === 1 ? 'handout' : 'handouts'}`}</p>
+                <strong>View handouts <ArrowUpRight size={14} aria-hidden="true" /></strong>
+              </Link>
+            )
+          })}
+        </div>
       </section>
 
-      <section className="textbook-section" aria-labelledby="textbooks-heading">
+      <section className="textbook-section library-pdf-section" aria-labelledby="textbooks-heading">
         <div className="textbook-heading">
           <p className="eyebrow"><span className="eyebrow-dot" />Reading room</p>
           <h2 id="textbooks-heading">Core <em>textbooks.</em></h2>
