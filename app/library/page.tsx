@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
+import { noteCollections } from '@/data/notes'
 
 const textbooks = [
   { title: 'Fundamental Astronomy', authors: 'H. Karttunen, P. Kröger, H. Oja, M. Poutanen & K. J. Donner', cover: '/textbook-covers/FundamentalAstronomycover.jpg', pdf: 'https://drive.google.com/file/d/1jAAtkF0YCrT3Fm9B4I2kxez393olF_iy/view?usp=drivesdk' },
@@ -28,6 +29,33 @@ export default function LibraryPage() {
         <h1>The reading <em>room.</em></h1>
         <p>Explore the library&apos;s collection of astronomy and astrophysics PDF resources.</p>
       </header>
+
+      <section className="library-handouts" aria-labelledby="handouts-heading">
+        <div className="textbook-heading">
+          <p className="eyebrow"><span className="eyebrow-dot" />From DotXiv</p>
+          <h2 id="handouts-heading">Original <em>handouts.</em></h2>
+          <p>Explore our original astronomy handouts in English and Bangla.</p>
+        </div>
+        <div className="library-handouts__grid">
+          {Object.entries(noteCollections).flatMap(([slug, collection]) =>
+            collection.resources.map((resource) => (
+              <article className="library-handout" key={`${slug}-${resource.title}`}>
+                <BookOpen size={22} aria-hidden="true" />
+                <p className="library-handout__subject">{collection.title}</p>
+                <h3>{resource.title}</h3>
+                <p className="library-handout__description">{resource.description}</p>
+                <div className="library-handout__links">
+                  {resource.versions.map((version) => (
+                    <a href={version.href} key={version.language} target="_blank" rel="noopener noreferrer" aria-label={`${resource.title}: ${version.label} (opens in a new tab)`}>
+                      {version.label} <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            )),
+          )}
+        </div>
+      </section>
 
       <section className="textbook-section library-pdf-section" aria-labelledby="textbooks-heading">
         <div className="textbook-heading">

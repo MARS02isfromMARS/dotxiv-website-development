@@ -1966,6 +1966,18 @@ button,input { font:inherit; }
 .chapter-reading-list__number { color: #a999c4; font-family: Georgia, serif; font-size: 13px; }
 .chapter-reading-list cite { color: #ddd7e0; font-family: Georgia, serif; font-size: 13px; font-style: normal; line-height: 1.5; }
 .chapter-reading-list li p { margin: 5px 0 0; color: #8e8893; font-size: 9px; line-height: 1.5; }
+.library-handouts { max-width: 1120px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); }
+.library-handouts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.library-handout { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border: 1px solid var(--line); background: #100f13; color: var(--paper); }
+.library-handout > svg { color: var(--violet); }
+.library-handout__subject { margin: 0; color: var(--violet); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.library-handout h3 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+.library-handout__description { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.library-handout__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.library-handout__links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #453b51; color: var(--paper); font-size: 14px; }
+.library-handout__links a:hover,.library-handout__links a:focus-visible { border-color: var(--violet); }
+@media (max-width: 800px) { .library-handouts__grid { grid-template-columns: 1fr; } }
+
 .chapter-resources { margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line); }
 .chapter-resources__heading { margin-bottom: 18px; }
 .chapter-resources__heading h2 { margin: 8px 0; font-size: 27px; letter-spacing: -.06em; }
