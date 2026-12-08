@@ -20,7 +20,7 @@ export function OlympiadArchive({ collections, unavailable }: { collections: Arc
     <section className="archive-directory" aria-labelledby="directory-title">
       <div className="archive-directory-heading">
         <div><p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Explore the collections</p><h2 id="directory-title">Find your next paper.</h2></div>
-        <p>Browse by competition or country. Open aoXiv for papers and solutions; choose a year in Hipparchus to see its problems.</p>
+        <p>Browse by competition or country. Open aoXiv for papers and solutions; choose a year in Hipparchus to see its problems. For OWAO, explore the collection above.</p>
       </div>
       <div className="archive-controls">
         <label className="archive-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Search competitions, countries, sources or years</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search competition, country or year" /></label>
