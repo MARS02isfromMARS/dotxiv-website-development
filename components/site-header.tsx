@@ -50,6 +50,7 @@ export function SiteHeader() {
         </details>
         <Link href="/constellations">Constellations</Link>
         <Link href="/messier">Messier objects</Link>
+        <Link href="/archive">Archive</Link>
         <Link href="/#about">About</Link>
         <Link href="/#community">Community</Link>
         <Link href="/#contact">Contact</Link>
@@ -103,6 +104,7 @@ export function SiteHeader() {
           <Link href="/notes" onClick={closeMenu}>All notes</Link>
           <Link href="/constellations" onClick={closeMenu}>Learn constellations</Link>
           <Link href="/messier" onClick={closeMenu}>Learn Messier objects</Link>
+          <Link href="/archive" onClick={closeMenu}>Olympiad archive</Link>
           <div className="mobile-nav-group">
             <span className="mobile-nav-label">Study sections</span>
             {noteSections.map((section) => (
