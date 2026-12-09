@@ -70,7 +70,7 @@ const archive = [
 export function OwaoArchive() {
   return <section className="archive-owao" id="owao" aria-labelledby="owao-title">
     <div className="archive-directory-heading">
-      <div><p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />DotXiv collection</p><h2 id="owao-title">The OWAO archive.</h2></div>
+      <div><p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Original OWAO resources</p><h2 id="owao-title">The OWAO archive.</h2></div>
       <p>Open World Astronomy Olympiad papers and solutions, organized by year and round. Some external files or online rounds may require verification or an account.</p>
     </div>
     <div className="archive-owao-grid">{archive.map(({ year, rounds }) => <article className="archive-owao-year" key={year}>

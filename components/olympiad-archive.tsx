@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, Search } from 'lucide-react'
+import Link from 'next/link'
 import type { ArchiveCollection } from '@/lib/olympiad-archive'
 
 type Filter = 'All' | ArchiveCollection['category']
@@ -20,7 +21,7 @@ export function OlympiadArchive({ collections, unavailable }: { collections: Arc
     <section className="archive-directory" aria-labelledby="directory-title">
       <div className="archive-directory-heading">
         <div><p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Explore the collections</p><h2 id="directory-title">Find your next paper.</h2></div>
-        <p>Browse by competition or country. Open aoXiv for papers and solutions; choose a year in Hipparchus to see its problems. For OWAO, explore the collection above.</p>
+        <p>Browse by competition or country. Explore aoXiv documents by year here, or choose a Hipparchus year to visit its problem collection. Original papers and solutions remain with their publishers.</p>
       </div>
       <div className="archive-controls">
         <label className="archive-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Search competitions, countries, sources or years</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search competition, country or year" /></label>
@@ -40,7 +41,7 @@ export function OlympiadArchive({ collections, unavailable }: { collections: Arc
             <div className="archive-card-top"><span>{item.category}</span><span>{item.source}</span></div>
             <h4>{item.name}</h4>
             {item.years && item.years.length > 0 && <details className="archive-years"><summary>{item.years.length} {item.years.length === 1 ? 'year' : 'years'} available <span aria-hidden="true">+</span></summary><div className="archive-year-list">{item.years.map((year) => <a key={year.year} href={year.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name} ${year.year}: ${year.count} problems on Hipparchus`}>{year.year}<span>{year.count} problems</span><ArrowUpRight size={14} aria-hidden="true" /></a>)}</div></details>}
-            <a className="archive-card-link" href={item.href} target="_blank" rel="noopener noreferrer">{source === 'aoXiv' ? 'Open papers & solutions' : 'Open problem collection'} <ArrowUpRight size={15} aria-hidden="true" /></a>
+            {source === 'aoXiv' ? <Link className="archive-card-link" href={`/archive/${item.id}`}>Browse papers &amp; solutions <span aria-hidden="true">→</span></Link> : <a className="archive-card-link" href={item.href} target="_blank" rel="noopener noreferrer">Open problem collection <ArrowUpRight size={15} aria-hidden="true" /></a>}
           </article>)}</div>
         </div>
       })}

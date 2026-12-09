@@ -1,3 +1,5 @@
+import { load } from 'cheerio'
+
 export type ArchiveCollection = {
   id: string
   name: string
@@ -62,6 +64,49 @@ async function aoxivCollections(): Promise<ArchiveCollection[]> {
   }
   if (collections.length === 0) throw new Error('aoXiv catalog format changed')
   return collections
+}
+
+type ArchiveDocument = { label: string; href: string }
+type ArchiveYear = { year: string; rounds: { name: string; documents: ArchiveDocument[] }[] }
+
+export async function getAoxivDocuments(slug: string): Promise<ArchiveYear[]> {
+  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid collection')
+  const html = await sourceText(`${aoxiv}/olympiads/${slug}`)
+  const $ = load(html)
+  const years: ArchiveYear[] = []
+
+  function documentLinks(elements: ReturnType<typeof $>): ArchiveDocument[] {
+    const documents: ArchiveDocument[] = []
+    elements.each((_, element) => {
+      const label = $(element).text().trim().replace(/\s+/g, ' ')
+      const href = $(element).attr('href')
+      if (!label || !href) return
+      try {
+        const url = new URL(href, aoxiv)
+        if (url.protocol === 'https:' && !url.username && !url.password) documents.push({ label, href: url.href })
+      } catch {
+        // Ignore malformed source links.
+      }
+    })
+    return documents
+  }
+
+  $('[id^="year-"]').each((_, element) => {
+    const section = $(element)
+    const year = section.attr('id')?.slice(5) ?? ''
+    if (!/^\d{4}$/.test(year)) return
+    const rounds: ArchiveYear['rounds'] = []
+    const general = documentLinks(section.children().first().find('a[href]'))
+    if (general.length) rounds.push({ name: 'Year resources', documents: general })
+    section.find('h3').each((_, heading) => {
+      const round = $(heading).closest('div.rounded-xl')
+      const name = $(heading).text().trim()
+      const documents = documentLinks(round.find('a[href]'))
+      if (name && documents.length) rounds.push({ name, documents })
+    })
+    if (rounds.length) years.push({ year, rounds })
+  })
+  return years.sort((a, b) => Number(b.year) - Number(a.year))
 }
 
 export async function getOlympiadArchive() {
