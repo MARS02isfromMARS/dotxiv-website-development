@@ -54,6 +54,29 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updatedAt', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
 })
 
+export const archiveAdmin = pgTable('archive_admin', {
+  userId: text('user_id').primaryKey(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+})
+
+export const archiveDocument = pgTable('archive_document', {
+  id: text('id').primaryKey(),
+  olympiad: text('olympiad').$type<'ioaa' | 'owao' | 'iao'>().notNull(),
+  year: integer('year').notNull(),
+  edition: text('edition').notNull().default(''),
+  round: text('round').notNull().default(''),
+  type: text('type').$type<'paper' | 'solution' | 'other'>().notNull(),
+  title: text('title').notNull(),
+  language: text('language').notNull(),
+  sourceName: text('source_name').notNull(),
+  sourceUrl: text('source_url'),
+  rights: text('rights').notNull(),
+  accessType: text('access_type').$type<'hosted' | 'external' | 'metadata'>().notNull(),
+  blobPath: text('blob_path'),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+})
+
 export const friendship = pgTable('friendship', {
   id: text('id').primaryKey(),
   userId: text('userId').notNull(),
