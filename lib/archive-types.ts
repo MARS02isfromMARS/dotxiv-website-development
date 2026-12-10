@@ -1,6 +1,6 @@
 export const competitions = {
   ioaa: { name: 'International Olympiad on Astronomy and Astrophysics', short: 'IOAA', description: 'An international competition in astronomy and astrophysics.' },
-  owao: { name: 'Online World Astronomy Olympiad', short: 'OWAO', description: 'An international online astronomy competition.' },
+  owao: { name: 'Open World Astronomy Olympiad', short: 'OWAO', description: 'An international astronomy competition.' },
   iao: { name: 'International Astronomy Olympiad', short: 'IAO', description: 'An international astronomy competition for students.' },
 } as const
 
