@@ -2,7 +2,7 @@ import 'server-only'
 import { desc, asc, eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { archiveAdmin, archiveDocument } from '@/lib/db/schema'
+import { archiveAdmin, archiveDocument, archiveNationalDocument } from '@/lib/db/schema'
 import type { ArchiveItem } from '@/lib/archive-types'
 
 export async function getArchiveDocuments(): Promise<ArchiveItem[]> {
@@ -12,7 +12,13 @@ export async function getArchiveDocuments(): Promise<ArchiveItem[]> {
     title: archiveDocument.title, language: archiveDocument.language, sourceName: archiveDocument.sourceName,
     sourceUrl: archiveDocument.sourceUrl, rights: archiveDocument.rights, accessType: archiveDocument.accessType,
   }).from(archiveDocument).orderBy(desc(archiveDocument.year), asc(archiveDocument.title))
-  return rows
+  const national = await db.select({
+    id: archiveNationalDocument.id, olympiad: archiveNationalDocument.olympiad, year: archiveNationalDocument.year,
+    edition: archiveNationalDocument.edition, round: archiveNationalDocument.round, type: archiveNationalDocument.type,
+    title: archiveNationalDocument.title, language: archiveNationalDocument.language, sourceName: archiveNationalDocument.sourceName,
+    sourceUrl: archiveNationalDocument.sourceUrl, rights: archiveNationalDocument.rights, accessType: archiveNationalDocument.accessType,
+  }).from(archiveNationalDocument)
+  return [...rows, ...national].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
 }
 
 export async function isArchiveAdmin(headers: Headers): Promise<boolean> {

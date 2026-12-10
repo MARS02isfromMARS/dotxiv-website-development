@@ -6,7 +6,7 @@ import './archive.css'
 
 export const metadata: Metadata = {
   title: 'Astronomy Olympiad Archive',
-  description: 'Explore independently organized IOAA, OWAO and IAO examination papers and solutions.',
+  description: 'Explore international and national astronomy olympiad examination papers and solutions, organized by competition and year.',
   alternates: { canonical: '/archive' },
 }
 
