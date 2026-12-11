@@ -1,49 +1,37 @@
 'use client'
 
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, Search } from 'lucide-react'
-import type { ArchiveCollection } from '@/lib/olympiad-archive'
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, FileText, Search, ShieldCheck } from 'lucide-react'
+import { competitions, typeLabels, type ArchiveItem, type ArchiveProblem, type Competition, type DocumentType } from '@/lib/archive-types'
 
-type Filter = 'All' | ArchiveCollection['category']
-const filters: Filter[] = ['All', 'International', 'Regional', 'National', 'Open']
-
-export function OlympiadArchive({ collections, unavailable }: { collections: ArchiveCollection[]; unavailable: string[] }) {
-  const [filter, setFilter] = useState<Filter>('All')
+export function OlympiadArchive({ documents, problems = [], aoxivUnavailable = false, databaseUnavailable = false, competition }: { documents: ArchiveItem[] | null; problems?: ArchiveProblem[]; aoxivUnavailable?: boolean; databaseUnavailable?: boolean; competition?: Competition }) {
   const [query, setQuery] = useState('')
-  const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    return collections.filter((item) => (filter === 'All' || item.category === filter) && (!needle || `${item.id} ${item.name} ${item.source} ${item.category} ${item.years?.map((year) => year.year).join(' ') ?? ''}`.toLowerCase().includes(needle)))
-  }, [collections, filter, query])
-  const groups = ['aoXiv', 'Hipparchus'] as const
-
-  return (
-    <section className="archive-directory" aria-labelledby="directory-title">
-      <div className="archive-directory-heading">
-        <div><p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Explore the collections</p><h2 id="directory-title">Find your next paper.</h2></div>
-        <p>Browse by competition or country. Open aoXiv for papers and solutions; choose a year in Hipparchus to see its problems. For OWAO, explore the collection above.</p>
-      </div>
-      <div className="archive-controls">
-        <label className="archive-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Search competitions, countries, sources or years</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search competition, country or year" /></label>
-        <div className="archive-filters" aria-label="Filter by competition type">
-          {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
-        </div>
-      </div>
-      {unavailable.length > 0 && <p className="archive-notice" role="status">The {unavailable.join(' and ')} catalog could not be loaded right now. You can still visit the original {unavailable.length > 1 ? 'sites' : 'site'} using the source links below.</p>}
-      <p className="archive-result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'collection' : 'collections'} shown</p>
-      {filtered.length === 0 && <div className="archive-empty"><h3>No collections found.</h3><p>Try another competition, country, or year.</p><button type="button" onClick={() => { setFilter('All'); setQuery('') }}>Clear filters</button></div>}
-      {groups.map((source) => {
-        const entries = filtered.filter((item) => item.source === source)
-        if (!entries.length) return null
-        return <div className="archive-source-group" key={source}>
-          <div className="archive-source-title"><div><span>Source collection</span><h3>{source}</h3></div><p>{source === 'aoXiv' ? 'Original papers, solutions and more where available' : 'English problem statements, organized by year'}</p></div>
-          <div className="archive-cards">{entries.map((item) => <article className="archive-card" key={item.id}>
-            <div className="archive-card-top"><span>{item.category}</span><span>{item.source}</span></div>
-            <h4>{item.name}</h4>
-            {item.years && item.years.length > 0 && <details className="archive-years"><summary>{item.years.length} {item.years.length === 1 ? 'year' : 'years'} available <span aria-hidden="true">+</span></summary><div className="archive-year-list">{item.years.map((year) => <a key={year.year} href={year.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name} ${year.year}: ${year.count} problems on Hipparchus`}>{year.year}<span>{year.count} problems</span><ArrowUpRight size={14} aria-hidden="true" /></a>)}</div></details>}
-            <a className="archive-card-link" href={item.href} target="_blank" rel="noopener noreferrer">{source === 'aoXiv' ? 'Open papers & solutions' : 'Open problem collection'} <ArrowUpRight size={15} aria-hidden="true" /></a>
-          </article>)}</div>
-        </div>
-      })}
-    </section>
-  )
+  const [year, setYear] = useState('all')
+  const [round, setRound] = useState('all')
+  const [type, setType] = useState('all')
+  const [selected, setSelected] = useState('all')
+  const base = useMemo(() => (documents ?? []).filter(d => !competition || d.olympiad === competition), [documents, competition])
+  const baseProblems = problems.filter(p => !competition || p.olympiad === competition)
+  const years = [...new Set([...base.map(d => d.year), ...baseProblems.map(p => p.year)])].sort((a,b) => b-a)
+  const rounds = [...new Set([...base.map(d => d.round), ...baseProblems.map(p => p.round)].filter(Boolean))].sort()
+  const results = base.filter(d => (selected === 'all' || d.olympiad === selected) && (year === 'all' || String(d.year) === year) && (round === 'all' || d.round === round) && (type === 'all' || d.type === type) && `${d.title} ${d.round} ${d.edition} ${d.language} ${d.year} ${d.sourceName}`.toLowerCase().includes(query.trim().toLowerCase()))
+  const resultYears = [...new Set(results.map(d => d.year))].sort((a,b) => b-a)
+  const filteredProblems = problems.filter(p => (!competition || p.olympiad === competition) && (selected === 'all' || p.olympiad === selected) && (year === 'all' || String(p.year) === year) && (round === 'all' || p.round === round) && `${p.name} ${p.number} ${p.round} ${p.year} ${competitions[p.olympiad].short}`.toLowerCase().includes(query.trim().toLowerCase()))
+  const details = competition ? competitions[competition] : null
+  return <>
+    {details ? <Link href="/archive" className="arc-back"><ArrowLeft size={16} /> All competitions</Link> : null}
+    <header className="arc-hero">
+      <div><p className="arc-kicker"><span /> DOTXIV / {details ? details.short : 'THE OLYMPIAD ARCHIVE'}</p>{details && <p className="arc-country">{details.flag && <span role="img" aria-label={`${details.description} flag`}>{details.flag}</span>}{details.description}</p>}<h1>{details ? <>{details.short}<br /><span>archive.</span></> : <>A universe of<br /><span>questions.</span></>}</h1>{details && <p className="arc-full-name">{details.name}</p>}<p>{details ? details.introduction : 'A considered home for astronomy olympiad papers, solutions, and the ideas that move us forward.'}</p><a className="arc-primary" href="#collection">Explore {details ? 'collection' : 'the archive'} <ArrowRight size={16} /></a></div>
+      <div className="arc-hero-note"><span>THE DOTXIV COLLECTION</span><p>Across countries.<br />One place to explore.</p><div className="arc-note-line" /><small>Organized with care.<br />Attributed to the original creators.</small></div>
+    </header>
+    {!details && <section className="arc-competitions" aria-labelledby="competitions-title"><div className="arc-section-heading"><div><p className="arc-kicker">THE COLLECTIONS</p><h2 id="competitions-title">Choose an olympiad.</h2></div><p>Each competition has its own archive, organized for easy discovery.</p></div><div className="arc-competition-grid">{(Object.keys(competitions) as Competition[]).map(key => <Link className="arc-competition" href={`/archive/${key}`} key={key}><span className="arc-card-label"><span>{competitions[key].flag && <span className="arc-card-flag" role="img" aria-label={`${competitions[key].description} flag`}>{competitions[key].flag}</span>}{competitions[key].description.toUpperCase()}</span> <ArrowUpRight size={16} /></span><strong>{competitions[key].short}</strong><p>{competitions[key].name}</p><span className="arc-card-bottom">Explore collection <ArrowRight size={15}/></span></Link>)}</div></section>}
+    {competition === 'czech' && <section className="arc-competitions"><div className="arc-section-heading"><div><p className="arc-kicker">OFFICIAL SOURCE</p><h2>More from the organizers.</h2></div><p>The Czech organizer maintains a year-by-year archive in Czech.</p></div><a className="arc-primary" href="https://olympiada.astro.cz/archiv" target="_blank" rel="noopener noreferrer">Visit Czech archive <ArrowUpRight size={16} /></a></section>}
+    <section className="arc-source-note"><p>This collection brings together materials created by olympiad organizers and authors. The catalog and problem index include records collected by <a href="https://aoxiv.aoguide.app/" target="_blank" rel="noopener noreferrer">aoXiv <ArrowUpRight size={14} /></a>; available PDFs open from DotXiv&apos;s own archive.</p>{aoxivUnavailable && <p role="status">The aoXiv catalog is temporarily unavailable. Other available records are shown below.</p>}{databaseUnavailable && <p role="status">DotXiv&apos;s saved records are temporarily unavailable. Catalog records are shown below without PDF access.</p>}</section>
+    <section id="collection" className="arc-library" aria-labelledby="library-title"><div className="arc-section-heading"><div><p className="arc-kicker">{details ? details.short : 'ALL COMPETITIONS'} / DOCUMENT INDEX</p><h2 id="library-title">Browse the archive.</h2></div><p>Find papers and solutions by competition, year, round, and type.</p></div>
+      <div className="arc-filters"><label className="arc-search"><Search size={18} /><span className="sr-only">Search archive</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search title, year, or round" /></label><div className="arc-selects">{!competition && <label><span className="sr-only">Competition</span><select value={selected} onChange={e=>setSelected(e.target.value)}><option value="all">All olympiads</option>{Object.entries(competitions).map(([k,v])=><option value={k} key={k}>{v.short}</option>)}</select></label>}<label><span className="sr-only">Year</span><select value={year} onChange={e=>setYear(e.target.value)}><option value="all">All years</option>{years.map(y=><option value={y} key={y}>{y}</option>)}</select></label><label><span className="sr-only">Round</span><select value={round} onChange={e=>setRound(e.target.value)}><option value="all">All rounds</option>{rounds.map(r=><option value={r} key={r}>{r}</option>)}</select></label><label><span className="sr-only">Document type</span><select value={type} onChange={e=>setType(e.target.value)}><option value="all">All types</option>{Object.entries(typeLabels).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label></div></div>
+      {documents === null ? <div className="arc-empty" role="status"><h3>Archive temporarily unavailable</h3><p>We could not load the document index. Please try again later.</p></div> : results.length === 0 ? <div className="arc-empty"><FileText size={25} /><h3>{base.length ? 'No matching documents' : 'No documents indexed yet.'}</h3><p>{filteredProblems.length ? 'Matching individual problems appear below.' : base.length ? 'Try adjusting your search or filters.' : 'Records will appear here as they are added. We only host files when permission allows.'}</p></div> : <><p className="arc-count" aria-live="polite">{results.length} {results.length === 1 ? 'document' : 'documents'} found</p><div className="arc-years">{resultYears.map(y=><section key={y} className="arc-year"><h3>{y}</h3><div className="arc-year-content">{(['paper','solution','other'] as DocumentType[]).map(kind => {const entries=results.filter(d=>d.year===y && d.type===kind); if(!entries.length)return null; return <div key={kind} className="arc-document-group"><h4>{typeLabels[kind]}</h4>{entries.map(d=><article className="arc-document" key={d.id}><div className="arc-document-icon"><FileText size={19}/></div><div className="arc-document-info"><h5>{d.title}</h5><p>{[competitions[d.olympiad].short,d.edition,d.round,d.language].filter(Boolean).join(' · ')}</p><small>Source: {d.sourceName} · {d.rights}</small></div><div className="arc-document-actions">{d.accessType === 'hosted' ? <><a href={`/api/archive/file?id=${encodeURIComponent(d.id)}`} target="_blank" rel="noopener noreferrer">Preview <ArrowUpRight size={14}/></a><a href={`/api/archive/file?id=${encodeURIComponent(d.id)}&download=1`}>Download <ArrowDownToLine size={14}/></a></> : <span>PDF not hosted yet</span>}</div></article>)}</div>})}</div></section>)}</div></>}
+      {filteredProblems.length > 0 && type === 'all' && <section className="arc-problems" aria-labelledby="problems-title"><div className="arc-section-heading"><div><p className="arc-kicker">DOTXIV / PROBLEM INDEX</p><h2 id="problems-title">Explore individual problems.</h2></div><p>{filteredProblems.length} indexed {filteredProblems.length === 1 ? 'problem matches' : 'problems match'} your filters.</p></div><div className="arc-problem-list">{[...new Set(filteredProblems.map(p => p.year))].sort((a,b) => b-a).map(y => <details key={y} open={Boolean(query.trim()) || Boolean(competition && year !== 'all')}><summary>{y} <span>{filteredProblems.filter(p => p.year === y).length} {filteredProblems.filter(p => p.year === y).length === 1 ? 'problem' : 'problems'}</span></summary><div>{filteredProblems.filter(p => p.year === y).map(p => <div className="arc-problem" key={p.id}><span>{p.number || '—'}</span><span><strong>{p.name}</strong><small>{[competitions[p.olympiad].short, p.round, p.maxScore != null ? `${p.maxScore} points` : ''].filter(Boolean).join(' · ')}</small></span></div>)}</div></details>)}</div></section>}
+    </section><section className="arc-policy"><ShieldCheck size={22}/><div><h2>Built with respect for the source.</h2><p>Document rights remain with their respective authors and organizers. DotXiv hosts materials only when authorized; records without a hosted PDF are marked as unavailable.</p></div></section>
+  </>
 }
