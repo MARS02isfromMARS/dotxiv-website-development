@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/site-header'
 import { OlympiadArchive } from '@/components/olympiad-archive'
 import { getArchiveDocuments } from '@/lib/olympiad-archive'
 import { getAoxivArchive } from '@/lib/aoxiv-archive'
+import { mergeArchiveDocuments } from '@/lib/archive-types'
 import './archive.css'
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default async function ArchivePage() {
   const [database, aoxiv] = await Promise.allSettled([getArchiveDocuments(), getAoxivArchive()])
   const documents = database.status === 'fulfilled' || aoxiv.status === 'fulfilled'
-    ? [...(database.status === 'fulfilled' ? database.value : []), ...(aoxiv.status === 'fulfilled' ? aoxiv.value.documents : [])]
+    ? mergeArchiveDocuments([...(database.status === 'fulfilled' ? database.value : []), ...(aoxiv.status === 'fulfilled' ? aoxiv.value.documents : [])])
     : null
   return <><SiteHeader /><main className="archive-page page-pad"><OlympiadArchive documents={documents} problems={aoxiv.status === 'fulfilled' ? aoxiv.value.problems : []} aoxivUnavailable={aoxiv.status === 'rejected'} databaseUnavailable={database.status === 'rejected'} /></main></>
 }

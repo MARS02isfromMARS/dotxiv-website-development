@@ -26,3 +26,13 @@ export type ArchiveItem = {
   accessType: 'hosted' | 'external' | 'metadata';
 }
 export const typeLabels: Record<DocumentType, string> = { paper: 'Question papers', solution: 'Solutions & answer keys', other: 'Other materials' }
+
+export function mergeArchiveDocuments(documents: ArchiveItem[]): ArchiveItem[] {
+  const merged = new Map<string, ArchiveItem>()
+  for (const document of documents) {
+    const key = document.sourceUrl ? `${document.olympiad}:${document.year}:${document.sourceUrl}` : document.id
+    const existing = merged.get(key)
+    if (!existing || (document.accessType === 'hosted' && existing.accessType !== 'hosted')) merged.set(key, document)
+  }
+  return [...merged.values()].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
+}

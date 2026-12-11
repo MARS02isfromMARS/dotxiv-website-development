@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { SiteHeader } from '@/components/site-header'
 import { OlympiadArchive } from '@/components/olympiad-archive'
-import { competitions, type Competition } from '@/lib/archive-types'
+import { competitions, mergeArchiveDocuments, type Competition } from '@/lib/archive-types'
 import { getArchiveDocuments } from '@/lib/olympiad-archive'
 import { getAoxivArchive } from '@/lib/aoxiv-archive'
 import '../archive.css'
@@ -19,7 +19,7 @@ export default async function CompetitionPage({ params }: Props) {
   if (!Object.hasOwn(competitions, id)) notFound()
   const [database, aoxiv] = await Promise.allSettled([getArchiveDocuments(), getAoxivArchive()])
   const documents = database.status === 'fulfilled' || aoxiv.status === 'fulfilled'
-    ? [...(database.status === 'fulfilled' ? database.value : []), ...(aoxiv.status === 'fulfilled' ? aoxiv.value.documents : [])]
+    ? mergeArchiveDocuments([...(database.status === 'fulfilled' ? database.value : []), ...(aoxiv.status === 'fulfilled' ? aoxiv.value.documents : [])])
     : null
   return <><SiteHeader /><main className="archive-page page-pad"><OlympiadArchive documents={documents} problems={aoxiv.status === 'fulfilled' ? aoxiv.value.problems : []} aoxivUnavailable={aoxiv.status === 'rejected'} databaseUnavailable={database.status === 'rejected'} competition={id as Competition} /></main></>
 }
