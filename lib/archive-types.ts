@@ -8,7 +8,15 @@ export const competitions = {
   usaao: { name: 'USA Astronomy and Astrophysics Olympiad', short: 'USAAAO', description: 'United States' },
   baao: { name: 'British Astronomy and Astrophysics Olympiad', short: 'BAAO', description: 'United Kingdom' },
   czech: { name: 'Czech Astronomy Olympiad', short: 'Czech AO', description: 'Czech Republic' },
+  arao: { name: 'All Russian Astronomy Olympiad', short: 'ARAO', description: 'Russia' },
+  aoac: { name: 'AO Guide Astrophysics Challenge', short: 'AOAC', description: 'Open competition' },
+  ioaajr: { name: 'International Olympiad on Astronomy and Astrophysics Junior', short: 'IOAA Jr.', description: 'International Olympiad' },
+  iran: { name: 'Iran Astronomy Team Selection Tests', short: 'Iran TST', description: 'Iran' },
+  jao: { name: 'Japanese Astronomical Olympics', short: 'JAO', description: 'Japan' },
+  sao: { name: 'Singapore Astronomy Olympiad', short: 'SAO', description: 'Singapore' },
 } as const
+
+export type ArchiveProblem = { id: string; olympiad: Competition; year: number; number: string; name: string; round: string; maxScore?: number; sourceUrl: string }
 
 export type Competition = keyof typeof competitions
 export type DocumentType = 'paper' | 'solution' | 'other'
