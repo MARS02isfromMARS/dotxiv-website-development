@@ -1,13 +1,15 @@
 import { get } from '@vercel/blob'
 import { and, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
-import { archiveDocument } from '@/lib/db/schema'
+import { archiveDocument, archiveHostedDocument } from '@/lib/db/schema'
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const id = url.searchParams.get('id')
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return new Response('Not found', { status: 404 })
-  const [document] = await db.select({ path: archiveDocument.blobPath }).from(archiveDocument).where(and(eq(archiveDocument.id, id), eq(archiveDocument.accessType, 'hosted'))).limit(1)
+  const [hosted] = await db.select({ path: archiveHostedDocument.blobPath }).from(archiveHostedDocument).where(eq(archiveHostedDocument.id, id)).limit(1)
+  const [legacy] = hosted ? [] : await db.select({ path: archiveDocument.blobPath }).from(archiveDocument).where(and(eq(archiveDocument.id, id), eq(archiveDocument.accessType, 'hosted'))).limit(1)
+  const document = hosted ?? legacy
   if (!document?.path || !/^archive\/[0-9a-f-]{36}\.pdf$/i.test(document.path)) return new Response('Not found', { status: 404 })
   try {
     const blob = await get(document.path, { access: 'private' })

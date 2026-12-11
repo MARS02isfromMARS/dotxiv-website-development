@@ -2,16 +2,27 @@ import 'server-only'
 import { desc, asc, eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { archiveAdmin, archiveDocument, archiveNationalDocument } from '@/lib/db/schema'
+import { archiveAdmin, archiveDocument, archiveHostedDocument, archiveNationalDocument } from '@/lib/db/schema'
 import type { ArchiveItem } from '@/lib/archive-types'
 
-export async function getArchiveDocuments(): Promise<ArchiveItem[]> {
+export async function getManagedArchiveDocuments(): Promise<ArchiveItem[]> {
   const rows = await db.select({
     id: archiveDocument.id, olympiad: archiveDocument.olympiad, year: archiveDocument.year,
     edition: archiveDocument.edition, round: archiveDocument.round, type: archiveDocument.type,
     title: archiveDocument.title, language: archiveDocument.language, sourceName: archiveDocument.sourceName,
     sourceUrl: archiveDocument.sourceUrl, rights: archiveDocument.rights, accessType: archiveDocument.accessType,
   }).from(archiveDocument).orderBy(desc(archiveDocument.year), asc(archiveDocument.title))
+  const hosted = await db.select({
+    id: archiveHostedDocument.id, olympiad: archiveHostedDocument.olympiad, year: archiveHostedDocument.year,
+    edition: archiveHostedDocument.edition, round: archiveHostedDocument.round, type: archiveHostedDocument.type,
+    title: archiveHostedDocument.title, language: archiveHostedDocument.language, sourceName: archiveHostedDocument.sourceName,
+    sourceUrl: archiveHostedDocument.sourceUrl, rights: archiveHostedDocument.rights, accessType: archiveHostedDocument.accessType,
+  }).from(archiveHostedDocument)
+  return [...rows, ...hosted].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
+}
+
+export async function getArchiveDocuments(): Promise<ArchiveItem[]> {
+  const rows = await getManagedArchiveDocuments()
   const national = await db.select({
     id: archiveNationalDocument.id, olympiad: archiveNationalDocument.olympiad, year: archiveNationalDocument.year,
     edition: archiveNationalDocument.edition, round: archiveNationalDocument.round, type: archiveNationalDocument.type,

@@ -50,7 +50,7 @@ export async function getAoxivArchive(): Promise<{ documents: ArchiveItem[]; pro
           const key = `${olympiad}:${edition.year}:${label}:${title}:${url}`
           if (seen.has(key)) continue
           seen.add(key)
-          documents.push({ id: `aoxiv:${key}`, olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'aoXiv', sourceUrl: url, rights: 'Rights belong to the original creators; linked via aoXiv.', accessType: 'external' })
+          documents.push({ id: `aoxiv:${key}`, olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'Cataloged via aoXiv', sourceUrl: url, rights: 'Rights belong to the original creators.', accessType: 'external' })
         }
       }
       for (const paper of edition.papers ?? []) addResources(paper, paper.category || edition.name || String(edition.year))

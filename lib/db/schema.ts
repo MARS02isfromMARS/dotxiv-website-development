@@ -77,6 +77,24 @@ export const archiveDocument = pgTable('archive_document', {
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
 })
 
+export const archiveHostedDocument = pgTable('archive_hosted_document', {
+  id: text('id').primaryKey(),
+  olympiad: text('olympiad').$type<import('@/lib/archive-types').Competition>().notNull(),
+  year: integer('year').notNull(),
+  edition: text('edition').notNull().default(''),
+  round: text('round').notNull().default(''),
+  type: text('type').$type<'paper' | 'solution' | 'other'>().notNull(),
+  title: text('title').notNull(),
+  language: text('language').notNull(),
+  sourceName: text('source_name').notNull(),
+  sourceUrl: text('source_url'),
+  rights: text('rights').notNull(),
+  accessType: text('access_type').$type<'hosted'>().notNull().default('hosted'),
+  blobPath: text('blob_path').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+})
+
 export const archiveNationalDocument = pgTable('archive_national_document', {
   id: text('id').primaryKey(),
   olympiad: text('olympiad').$type<'inao' | 'bdoaa' | 'caao' | 'usaao' | 'baao' | 'czech'>().notNull(),
