@@ -22,13 +22,6 @@ const resources = [
     href: 'https://olimpicos.net/astronomy',
     logo: 'https://olimpicos.net/assets/v/icon/favicon-192x192.8f8f02dfd1.png',
   },
-  {
-    name: 'aoXiv',
-    type: 'Problems and solutions',
-    description: 'Find astronomy Olympiad problems, solutions, and marking schemes from competitions around the world.',
-    href: 'https://aoxiv.aoguide.app/olympiads',
-    logo: 'https://aoxiv.aoguide.app/favicon.svg',
-  },
 ]
 
 export function ResourceDirectory() {

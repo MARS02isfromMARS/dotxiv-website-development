@@ -84,7 +84,7 @@ try {
         for (const [key, title, type] of [...fields, ...(resource.additionalFiles ?? []).map((_, i) => [`extra:${i}`, 'Additional file', 'other'])]) {
           const sourceUrl = key.startsWith('extra:') ? resource.additionalFiles[Number(key.slice(6))] : resource[key]
           if (typeof sourceUrl !== 'string') continue
-          add({ olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'Cataloged via aoXiv', sourceUrl, rights: 'Rights belong to the original creators.' })
+          add({ olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'DotXiv archive', sourceUrl, rights: 'Rights belong to the original creators.' })
         }
       }
       for (const paper of edition.papers ?? []) addResources(paper, paper.category || edition.name || String(edition.year))

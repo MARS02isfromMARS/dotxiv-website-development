@@ -20,9 +20,9 @@ function sourceUrl(value: unknown): string | null {
 
 export async function getAoxivArchive(): Promise<{ documents: ArchiveItem[]; problems: ArchiveProblem[] }> {
   const response = await fetch(catalogUrl, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(12000) })
-  if (!response.ok) throw new Error('aoXiv catalog unavailable')
+  if (!response.ok) throw new Error('Catalog unavailable')
   const catalog = await response.json() as CatalogCompetition[]
-  if (!Array.isArray(catalog)) throw new Error('Invalid aoXiv catalog')
+  if (!Array.isArray(catalog)) throw new Error('Invalid catalog')
   const documents: ArchiveItem[] = []
   const problems: ArchiveProblem[] = []
   const seen = new Set<string>()
@@ -50,7 +50,7 @@ export async function getAoxivArchive(): Promise<{ documents: ArchiveItem[]; pro
           const key = `${olympiad}:${edition.year}:${label}:${title}:${url}`
           if (seen.has(key)) continue
           seen.add(key)
-          documents.push({ id: `aoxiv:${key}`, olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'Cataloged via aoXiv', sourceUrl: url, rights: 'Rights belong to the original creators.', accessType: 'external' })
+          documents.push({ id: `catalog:${olympiad}:${edition.year}:${seen.size}`, olympiad, year: edition.year, edition: edition.name || '', round: resource.category || '', type, title: `${label ? `${label} — ` : ''}${title}`, language: '', sourceName: 'Olympiad organizers', sourceUrl: url, rights: 'Rights belong to the original creators.', accessType: 'external' })
         }
       }
       for (const paper of edition.papers ?? []) addResources(paper, paper.category || edition.name || String(edition.year))
