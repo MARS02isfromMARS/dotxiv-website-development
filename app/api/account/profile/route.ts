@@ -1,10 +1,10 @@
-import { del, get, put } from '@vercel/blob'
-import { eq, and, or } from 'drizzle-orm'
+import { del, get } from '@vercel/blob'
+import { and, eq, or } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { friendship, user } from '@/lib/db/schema'
+import { friendship, profilePhoto, user } from '@/lib/db/schema'
 
 const MAX_PHOTO_SIZE = 4 * 1024 * 1024
 const supportedImageTypes = {
@@ -12,6 +12,10 @@ const supportedImageTypes = {
   'image/png': 'png',
   'image/webp': 'webp',
 } as const
+
+function profileImageUrl(userId: string) {
+  return `/api/account/profile?user=${encodeURIComponent(userId)}`
+}
 
 function hasValidImageSignature(fileType: string, bytes: Uint8Array) {
   if (fileType === 'image/jpeg') return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
@@ -26,14 +30,42 @@ function hasValidImageSignature(fileType: string, bytes: Uint8Array) {
   return false
 }
 
-function isOwnedProfilePhoto(pathname: string, userId: string) {
+function isOwnedLegacyPhoto(pathname: string, userId: string) {
   const prefix = `profiles/${userId}/`
   return pathname.startsWith(prefix) && /^[a-f0-9-]+\.(?:jpg|png|webp)$/i.test(pathname.slice(prefix.length))
 }
 
-export async function POST(request: NextRequest) {
+function isSameOrigin(request: NextRequest) {
   const origin = request.headers.get('origin')
-  if (!origin || origin !== request.nextUrl.origin) {
+  if (!origin) return false
+  try {
+    const originHost = new URL(origin).host
+    const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0]?.trim()
+    const host = forwardedHost || request.headers.get('host') || request.nextUrl.host
+    return originHost === host || originHost === request.nextUrl.host
+  } catch {
+    return false
+  }
+}
+
+async function canViewPhoto(viewerId: string, ownerId: string) {
+  if (viewerId === ownerId) return true
+  const [relationship] = await db
+    .select({ id: friendship.id })
+    .from(friendship)
+    .where(and(
+      or(
+        and(eq(friendship.userId, viewerId), eq(friendship.friendId, ownerId)),
+        and(eq(friendship.userId, ownerId), eq(friendship.friendId, viewerId)),
+      ),
+      or(eq(friendship.status, 'accepted'), eq(friendship.status, 'pending')),
+    ))
+    .limit(1)
+  return Boolean(relationship)
+}
+
+export async function POST(request: NextRequest) {
+  if (!isSameOrigin(request)) {
     return NextResponse.json({ success: false, message: 'This profile update request is not allowed.' }, { status: 403 })
   }
 
@@ -83,7 +115,6 @@ export async function POST(request: NextRequest) {
   if (!currentProfile) return NextResponse.json({ success: false, message: 'Your profile could not be found.' }, { status: 404 })
 
   let image = currentProfile.image
-  let uploadedPath: string | null = null
 
   try {
     if (photo) {
@@ -96,26 +127,29 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, message: 'That file does not appear to be a valid image.' }, { status: 400 })
       }
 
-      const extension = supportedImageTypes[photo.type as keyof typeof supportedImageTypes]
-      const pathname = `profiles/${session.user.id}/${crypto.randomUUID()}.${extension}`
-      const uploaded = await put(pathname, photo, {
-        access: 'private',
-        contentType: photo.type,
-        addRandomSuffix: false,
-      })
-      uploadedPath = uploaded.pathname
-      image = uploaded.pathname
+      const data = Buffer.from(await photo.arrayBuffer())
+      const updatedAt = new Date()
+      // Photos live in Postgres because the Blob store is full; this also keeps avatars private and fast to serve.
+      await db
+        .insert(profilePhoto)
+        .values({ userId: session.user.id, data, contentType: photo.type, updatedAt })
+        .onConflictDoUpdate({
+          target: profilePhoto.userId,
+          set: { data, contentType: photo.type, updatedAt },
+        })
+      image = profileImageUrl(session.user.id)
     } else if (removePhoto) {
+      await db.delete(profilePhoto).where(eq(profilePhoto.userId, session.user.id))
       image = null
     }
 
     await db.update(user).set({ name, image, updatedAt: new Date() }).where(eq(user.id, session.user.id))
-  } catch {
-    if (uploadedPath) await del(uploadedPath).catch(() => undefined)
+  } catch (error) {
+    console.error('Profile save failed', error)
     return NextResponse.json({ success: false, message: 'We could not save your profile. Please try again.' }, { status: 500 })
   }
 
-  if (currentProfile.image && currentProfile.image !== image && isOwnedProfilePhoto(currentProfile.image, session.user.id)) {
+  if (currentProfile.image && currentProfile.image !== image && isOwnedLegacyPhoto(currentProfile.image, session.user.id)) {
     await del(currentProfile.image).catch(() => undefined)
   }
 
@@ -131,62 +165,85 @@ export async function GET(request: NextRequest) {
   const session = await auth.api.getSession({ headers: request.headers })
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
+  const requestedUserId = request.nextUrl.searchParams.get('user')
   const pathname = request.nextUrl.searchParams.get('pathname')
-  const match = pathname?.match(/^profiles\/([a-z0-9_-]{1,128})\/([a-f0-9-]{36})\.(jpg|png|webp)$/i)
-  if (!pathname || !match) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-  const ownerId = match[1]
-  const [owner] = await db
-    .select({ id: user.id })
-    .from(user)
-    .where(and(eq(user.id, ownerId), eq(user.image, pathname)))
-    .limit(1)
+  let ownerId: string | null = null
+  let legacyPath: string | null = null
 
-  if (!owner) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  if (requestedUserId) {
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(requestedUserId)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    ownerId = requestedUserId
+  } else if (pathname) {
+    const match = pathname.match(/^profiles\/([A-Za-z0-9_-]{1,128})\/([a-f0-9-]{36})\.(jpg|png|webp)$/i)
+    if (!match) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    ownerId = match[1]
+    legacyPath = pathname
+  } else {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  }
 
-  if (ownerId !== session.user.id) {
-    const [relationship] = await db
-      .select({ id: friendship.id })
-      .from(friendship)
-      .where(and(
-        or(
-          and(eq(friendship.userId, session.user.id), eq(friendship.friendId, ownerId)),
-          and(eq(friendship.userId, ownerId), eq(friendship.friendId, session.user.id)),
-        ),
-        or(eq(friendship.status, 'accepted'), eq(friendship.status, 'pending')),
-      ))
-      .limit(1)
+  if (!(await canViewPhoto(session.user.id, ownerId))) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  }
 
-    if (!relationship) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  const baseHeaders = {
+    'Cache-Control': 'private, no-cache',
+    Vary: 'Cookie',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'X-Content-Type-Options': 'nosniff',
   }
 
   try {
-    const result = await get(pathname, {
-      access: 'private',
-      ifNoneMatch: request.headers.get('if-none-match') ?? undefined,
-    })
+    const [photo] = await db
+      .select({ data: profilePhoto.data, contentType: profilePhoto.contentType, updatedAt: profilePhoto.updatedAt })
+      .from(profilePhoto)
+      .where(eq(profilePhoto.userId, ownerId))
+      .limit(1)
 
-    if (!result) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-
-    if (result.statusCode === 304) {
-      return new NextResponse(null, {
-        status: 304,
+    if (photo) {
+      const etag = `"${photo.updatedAt.getTime()}-${photo.data.length}"`
+      if (request.headers.get('if-none-match') === etag) {
+        return new NextResponse(null, { status: 304, headers: { ...baseHeaders, ETag: etag } })
+      }
+      return new NextResponse(new Uint8Array(photo.data), {
         headers: {
-          ETag: result.blob.etag,
-          'Cache-Control': 'private, no-cache',
-          'Cross-Origin-Resource-Policy': 'same-origin',
+          ...baseHeaders,
+          'Content-Type': photo.contentType,
+          'Content-Length': String(photo.data.length),
+          ETag: etag,
         },
       })
     }
 
+    // Older accounts stored their avatar in Vercel Blob; serve those until they upload a new one.
+    const [owner] = await db
+      .select({ image: user.image })
+      .from(user)
+      .where(eq(user.id, ownerId))
+      .limit(1)
+
+    const blobPath = legacyPath ?? (owner?.image?.startsWith('profiles/') ? owner.image : null)
+    if (!blobPath || !isOwnedLegacyPhoto(blobPath, ownerId)) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    }
+
+    const result = await get(blobPath, {
+      access: 'private',
+      ifNoneMatch: request.headers.get('if-none-match') ?? undefined,
+    })
+    if (!result) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+    if (result.statusCode === 304) {
+      return new NextResponse(null, { status: 304, headers: { ...baseHeaders, ETag: result.blob.etag } })
+    }
+
     return new NextResponse(result.stream, {
       headers: {
-        'Content-Type': result.blob.contentType,
+        ...baseHeaders,
+        'Content-Type': result.blob.contentType || 'image/jpeg',
         'Content-Length': String(result.blob.size),
         ETag: result.blob.etag,
-        'Cache-Control': 'private, no-cache',
-        'Cross-Origin-Resource-Policy': 'same-origin',
-        'X-Content-Type-Options': 'nosniff',
       },
     })
   } catch {

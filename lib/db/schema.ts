@@ -1,5 +1,6 @@
 import {
   boolean,
+  customType,
   index,
   integer,
   pgTable,
@@ -7,6 +8,12 @@ import {
   timestamp,
   uniqueIndex,
 } from 'drizzle-orm/pg-core'
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return 'bytea'
+  },
+})
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -122,6 +129,13 @@ export const friendship = pgTable('friendship', {
   index('friendship_owner_status_idx').on(table.userId, table.status),
   index('friendship_recipient_status_idx').on(table.friendId, table.status),
 ])
+
+export const profilePhoto = pgTable('profile_photo', {
+  userId: text('user_id').primaryKey().references(() => user.id, { onDelete: 'cascade' }),
+  data: bytea('data').notNull(),
+  contentType: text('content_type').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+})
 
 export const quizInvitation = pgTable('quiz_invitation', {
   id: text('id').primaryKey(),
