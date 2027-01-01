@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useState, type ReactNode } from 'react'
 
 type ProfileAvatarProps = {
   name: string
@@ -9,6 +11,7 @@ type ProfileAvatarProps = {
 }
 
 export function ProfileAvatar({ name, image, className = '', decorative = false, children }: ProfileAvatarProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const initials = name
     .trim()
     .split(/\s+/)
@@ -21,9 +24,17 @@ export function ProfileAvatar({ name, image, className = '', decorative = false,
   const imageSrc = image?.startsWith('profiles/')
     ? `/api/account/profile?pathname=${encodeURIComponent(image)}`
     : image
+  const showImage = Boolean(imageSrc) && failedSrc !== imageSrc
 
-  return imageSrc ? (
-    <img className={sharedClassName} src={imageSrc} alt={decorative ? '' : accessibleLabel ?? ''} loading="lazy" decoding="async" />
+  return showImage ? (
+    <img
+      className={sharedClassName}
+      src={imageSrc as string}
+      alt={decorative ? '' : accessibleLabel ?? ''}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailedSrc(imageSrc ?? null)}
+    />
   ) : (
     <span className={sharedClassName} role={decorative ? undefined : 'img'} aria-label={accessibleLabel} aria-hidden={decorative || undefined}>
       {initials}
