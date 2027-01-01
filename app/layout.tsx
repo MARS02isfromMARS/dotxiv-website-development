@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { PwaInstall } from '@/components/pwa-install'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -16,13 +17,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: { title: 'DotXiv — Understand the universe from first principles', description: 'Rigorous astrophysics and cosmology notes for curious minds.', url: 'https://dotxiv.vercel.app', siteName: 'DotXiv', type: 'website', images: [{ url: '/dotxiv-browser-logo.png', width: 1600, height: 1200, alt: 'DotXiv orbital logo' }] },
   twitter: { card: 'summary_large_image', title: 'DotXiv — Astrophysics & Cosmology Notes', description: 'Rigorous notes and problem sets for curious minds.', images: ['/dotxiv-browser-logo.png'] },
+  appleWebApp: { capable: true, title: 'DotXiv', statusBarStyle: 'black-translucent' },
   icons: {
     icon: [
-      { url: '/dotxiv-browser-logo.png', type: 'image/png', sizes: 'any' },
-      { url: '/dotxiv-browser-logo.png', type: 'image/png', sizes: '48x48' },
+      { url: '/icons/icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icons/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
-    shortcut: ['/dotxiv-browser-logo.png'],
-    apple: [{ url: '/dotxiv-browser-logo.png', type: 'image/png' }],
+    shortcut: ['/icons/icon-192.png'],
+    apple: [{ url: '/icons/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
   },
 }
 
@@ -43,6 +46,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         {children}
+        <PwaInstall />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

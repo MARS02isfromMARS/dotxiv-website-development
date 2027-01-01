@@ -2338,3 +2338,20 @@ ul.cos-list--plain, ol.cos-list--plain { padding-left: 0; list-style: none; }
   .cos-callout, .cos-derivation { padding-left: 14px; padding-right: 14px; }
   .cos-derivation { padding: 0; }
 }
+
+/* PWA install prompt */
+.pwa-install { position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 60; display: flex; align-items: center; gap: 12px; max-width: min(380px, calc(100vw - 32px)); padding: 12px 10px 12px 14px; border: 1px solid #322d3a; border-radius: 4px; background: rgba(17, 15, 20, .96); box-shadow: 0 20px 45px rgba(0, 0, 0, .5); backdrop-filter: blur(14px); animation: pwa-install-in .35s ease-out; }
+.pwa-install__icon { width: 40px; height: 40px; flex: none; border-radius: 8px; display: block; }
+.pwa-install__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pwa-install__title { margin: 0; color: var(--paper); font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+.pwa-install__hint { margin: 0; color: #9a93a4; font-size: 11px; line-height: 1.45; }
+.pwa-install__inline-icon { display: inline-block; vertical-align: -2px; margin-right: 3px; color: var(--violet); }
+.pwa-install__action { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 2px; background: var(--violet); color: var(--ink); padding: 9px 12px; font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s; }
+.pwa-install__action:hover { transform: translateY(-1px); }
+.pwa-install__close { flex: none; display: grid; place-items: center; padding: 7px; border: 0; border-radius: 2px; background: none; color: #8b8494; cursor: pointer; }
+.pwa-install__close:hover { color: var(--paper); }
+.pwa-install__action:focus-visible, .pwa-install__close:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+@keyframes pwa-install-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 520px) { .pwa-install { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
+@media (display-mode: standalone) { .pwa-install { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pwa-install { animation: none; } }
