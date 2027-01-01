@@ -19,7 +19,8 @@ export default async function CompetitionPage({ params }: Props) {
   if (!Object.hasOwn(competitions, id)) notFound()
   const [database, catalog] = await Promise.allSettled([getArchiveDocuments(), getAoxivArchive()])
   const documents = database.status === 'fulfilled' || catalog.status === 'fulfilled'
-    ? mergeArchiveDocuments([...(database.status === 'fulfilled' ? database.value : []), ...(catalog.status === 'fulfilled' ? catalog.value.documents : [])])
+    ? mergeArchiveDocuments([...(database.status === 'fulfilled' ? database.value : []), ...(catalog.status === 'fulfilled' ? catalog.value.documents : [])]).map(document => ({ ...document, sourceUrl: null }))
     : null
-  return <><SiteHeader /><main className="archive-page page-pad"><OlympiadArchive documents={documents} problems={catalog.status === 'fulfilled' ? catalog.value.problems : []} catalogUnavailable={catalog.status === 'rejected'} databaseUnavailable={database.status === 'rejected'} competition={id as Competition} /></main></>
+  const problems = catalog.status === 'fulfilled' ? catalog.value.problems.map(problem => ({ ...problem, sourceUrl: '' })) : []
+  return <><SiteHeader /><main className="archive-page page-pad"><OlympiadArchive documents={documents} problems={problems} catalogUnavailable={catalog.status === 'rejected'} databaseUnavailable={database.status === 'rejected'} competition={id as Competition} /></main></>
 }
