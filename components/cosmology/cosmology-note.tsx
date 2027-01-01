@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, BookMarked, Telescope } from 'lucide-react'
 import { noteSections } from '@/data/notes'
 import { cosmologyToc } from './note-structure'
+import { anchorId } from './note-anchors'
 import { CosmologyPartOne } from './part-one'
 import { CosmologyPartTwo } from './part-two'
 import { CosmologyPartThree, CosmologyReferences } from './part-three'
@@ -40,12 +41,12 @@ export function CosmologyNote() {
             <span className="chapter-kicker">Contents</span>
             {cosmologyToc.map((section) => (
               <div className="cos-rail__group" key={section.id}>
-                <a href={`#${section.id}`}>
+                <a href={`#${anchorId(section.id)}`}>
                   <span className="cos-rail__num">{section.number}</span>
                   <span>{section.title}</span>
                 </a>
                 {section.subs.map((sub) => (
-                  <a className="cos-rail__sub" href={`#${sub.id}`} key={sub.id}>
+                  <a className="cos-rail__sub" href={`#${anchorId(sub.id)}`} key={sub.id}>
                     {sub.title}
                   </a>
                 ))}

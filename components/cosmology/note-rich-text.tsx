@@ -1,5 +1,6 @@
 import katex from 'katex'
 import { Fragment, type ReactNode } from 'react'
+import { anchorId } from './note-anchors'
 
 const MACROS: Record<string, string> = {
   '\\dd': '\\mathrm{d}',
@@ -145,7 +146,7 @@ function parse(src: string, prefix: string): ReactNode[] {
       const sectionRef = /^\\S\\ref\{([^}]+)\}/.exec(rest)
       if (sectionRef) {
         push(
-          <a className="cos-ref" href={`#${sectionRef[1]}`} key={`${prefix}-r${key}`}>
+          <a className="cos-ref" href={`#${anchorId(sectionRef[1])}`} key={`${prefix}-r${key}`}>
             {refText(sectionRef[1])}
           </a>,
         )
@@ -157,7 +158,7 @@ function parse(src: string, prefix: string): ReactNode[] {
       const ref = /^\\ref\{([^}]+)\}/.exec(rest)
       if (ref) {
         push(
-          <a className="cos-ref" href={`#${ref[1]}`} key={`${prefix}-r${key}`}>
+          <a className="cos-ref" href={`#${anchorId(ref[1])}`} key={`${prefix}-r${key}`}>
             {refText(ref[1])}
           </a>,
         )

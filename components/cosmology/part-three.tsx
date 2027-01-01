@@ -437,10 +437,10 @@ const textbooks = [
 
 export function CosmologyReferences() {
   return (
-    <section className="chapter-section cos-section" id="sec:refs" aria-labelledby="sec:refs-title">
+    <section className="chapter-section cos-section" id="sec-refs" aria-labelledby="sec-refs-title">
       <header className="cos-section__head">
         <span className="chapter-kicker">References</span>
-        <h2 id="sec:refs-title">References and further study</h2>
+        <h2 id="sec-refs-title">References and further study</h2>
       </header>
       <ol className="cos-refs">
         {references.map(([id, text]) => (

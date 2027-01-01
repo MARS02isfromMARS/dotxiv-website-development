@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Compass, Lightbulb, ListChecks, PenLine, Sigma, TriangleAlert } from 'lucide-react'
 import { P, Rich } from './note-rich-text'
+import { anchorId } from './note-anchors'
 
 export function NoteSection({
   id,
@@ -13,11 +14,13 @@ export function NoteSection({
   title: string
   children: ReactNode
 }) {
+  const anchor = anchorId(id)
+
   return (
-    <section className="chapter-section cos-section" id={id} aria-labelledby={`${id}-title`}>
+    <section className="chapter-section cos-section" id={anchor} aria-labelledby={`${anchor}-title`}>
       <header className="cos-section__head">
         <span className="chapter-kicker">{kicker}</span>
-        <h2 id={`${id}-title`}>{title}</h2>
+        <h2 id={`${anchor}-title`}>{title}</h2>
       </header>
       {children}
     </section>
@@ -26,7 +29,7 @@ export function NoteSection({
 
 export function Sub({ id, title }: { id: string; title: string }) {
   return (
-    <h3 className="cos-sub" id={id}>
+    <h3 className="cos-sub" id={anchorId(id)}>
       {title}
     </h3>
   )
@@ -56,7 +59,7 @@ function Callout({
         <span>{title}</span>
       </p>
       <div className="cos-callout__body">{children}</div>
-      {anchor ? <span className="cos-callout__anchor" id={anchor} /> : null}
+      {anchor ? <span className="cos-callout__anchor" id={anchorId(anchor)} /> : null}
     </aside>
   )
 }
@@ -186,7 +189,7 @@ export function NoteTable({
   alignment?: Array<'left' | 'right' | 'center'>
 }) {
   return (
-    <figure className="cos-table" id={id}>
+    <figure className="cos-table" id={id ? anchorId(id) : undefined}>
       {number ? (
         <figcaption>
           <span className="cos-table__label">Table {number}</span>
@@ -251,7 +254,7 @@ export function NoteFigure({
   children: ReactNode
 }) {
   return (
-    <figure className="cos-figure" id={id}>
+    <figure className="cos-figure" id={id ? anchorId(id) : undefined}>
       <div className="cos-figure__frame">
         {badge ? <span className="cos-figure__badge">{badge}</span> : null}
         {children}
