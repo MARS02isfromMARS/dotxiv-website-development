@@ -46,7 +46,8 @@ function parseRange(value: string | null): string | null {
   const [, start, end] = match
   if (!start && !end) return null
   if (start && end && Number(start) > Number(end)) return null
-  return `bytes=${start || '0'}-${end}`
+  if (!start) return `bytes=-${end}`
+  return `bytes=${start}-${end}`
 }
 
 export async function GET(request: Request) {
