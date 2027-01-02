@@ -21,3 +21,11 @@
 .arc-viewer__hint{margin:0;color:var(--arc-muted);font-size:13px;line-height:1.6}
 .arc-viewer__hint a{display:inline-flex;align-items:center;gap:4px;color:var(--arc-accent);font-weight:700}
 @media(max-width:640px){.arc-viewer__frame{height:70vh;min-height:460px}.arc-viewer__actions{width:100%}.arc-viewer__actions .arc-button{flex:1;justify-content:center}}
+.arc-competition{position:relative;overflow:hidden}
+.arc-competition>*:not(.arc-card-mascot){position:relative;z-index:1}
+.arc-card-mascot{position:absolute;right:16px;bottom:14px;z-index:0;width:92px;height:92px;object-fit:contain;opacity:.6;mix-blend-mode:screen;pointer-events:none}
+.arc-hero-mascot{flex:0 0 400px;width:400px;max-width:42%;margin:0;padding-left:28px;border-left:1px solid var(--arc-line)}
+.arc-hero-mascot img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;mix-blend-mode:screen}
+.arc-hero-mascot figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--arc-line);color:var(--arc-muted);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.arc-hero-mascot figcaption span:last-child{color:var(--arc-accent);text-align:right}
+@media(max-width:800px){.arc-hero--competition{flex-direction:column;align-items:stretch;gap:30px}.arc-hero-mascot{flex:none;width:100%;max-width:340px;padding:22px 0 0;border-left:0;border-top:1px solid var(--arc-line)}.arc-card-mascot{width:74px;height:74px}}
