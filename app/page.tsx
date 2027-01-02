@@ -16,7 +16,7 @@ const categories = [
     text: 'From Keplerian motion to perturbation theory.',
     tone: 'violet',
     icon: Orbit,
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/notes-home/celestial-mechanics.jpg',
   },
   {
     label: '02',
@@ -25,7 +25,7 @@ const categories = [
     text: 'Read the sky through photons, spectra, and surveys.',
     tone: 'blue',
     icon: Telescope,
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/notes-home/observational-astronomy.jpg',
   },
   {
     label: '03',
@@ -34,7 +34,7 @@ const categories = [
     text: 'The physics of stars, from birth to remnants.',
     tone: 'amber',
     icon: Sun,
-    image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/notes-home/stellar-astronomy.jpg',
   },
   {
     label: '04',
@@ -43,7 +43,7 @@ const categories = [
     text: 'Structure, dynamics, and the cosmic web.',
     tone: 'pink',
     icon: Sparkles,
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/notes-home/galactic-astronomy.jpg',
   },
   {
     label: '05',
@@ -52,7 +52,7 @@ const categories = [
     text: 'The origin, evolution, and ultimate fate of the universe.',
     tone: 'emerald',
     icon: Globe2,
-    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/notes-home/cosmology.jpg',
   },
 ];
   
